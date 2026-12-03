@@ -1,0 +1,34 @@
+{#- the footer of the other sites: the feed and the socials as a row of square cells, then one filled bar
+    with the copyright (styled in css/errornoslash.css) -#}
+{%- if config.generate_feeds or config.extra.socials -%}
+<address class="socials">
+    <ul>
+        {%- if config.generate_feeds and config.extra.feed_icon -%}
+        {%- for feed in config.feed_filenames %}
+        <li>
+            <a class="social-link" href="{{ get_url(path=feed, lang=lang) }}" title="{{ feed | trim_end_matches(pat=".xml") }} feed">
+                <svg role="img" aria-label="{{ feed | trim_end_matches(pat=".xml") }} feed">
+                    <use href="{{ get_url(path="images/social_icons/rss.svg") }}#icon" aria-hidden="true" />
+                </svg>
+            </a>
+        </li>
+        {%- endfor %}
+        {%- endif -%}
+        {%- for social in config.extra.socials | default(value=[]) %}
+        <li>
+            <a class="social-link" rel="me" href="{{ social.url | safe }}" title="{{ social.name }}">
+                <svg role="img" aria-label="{{ social.name }}">
+                    <use href="{{ get_url(path="images/social_icons/" ~ social.name ~ ".svg") }}#icon" aria-hidden="true" />
+                </svg>
+            </a>
+        </li>
+        {%- endfor %}
+    </ul>
+</address>
+{% endif -%}
+
+{#- the year and the name on the left, what it is built with on the right -#}
+<p class="copyright">
+    <span>&copy;<time>{{ now() | date(format="%Y") }}</time> - {{ config.author }}</span>
+    <span>built with <a href="https://www.getzola.org">zola</a></span>
+</p>

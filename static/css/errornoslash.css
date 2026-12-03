@@ -1,6 +1,7 @@
-/* the look of hello.errornoslash.be and contact.errornoslash.be on top of the terminus theme:
-   the same fonts, pills, cards and footer bar. only the design changes here, the layout and
-   everything the theme does stay the same. the colours live in custom-palette.css */
+/* the look of hello.errornoslash.be and contact.errornoslash.be on top of the terminus theme: the same
+   fonts, square cells with thin lines and hard shadows, and only a few round things (the theme button,
+   read more and the footer bar), like on the contact site. only the design changes here, the layout
+   and everything the theme does stay the same. the colours live in custom-palette.css */
 
 /* FONTS (served from this site, the same files as the other sites) */
 /* outfit, for titles */
@@ -79,15 +80,14 @@ main> header.content:not(.framed)> h1 {
 }
 
 /* HEADER */
-/* the logo: the blog's name in outfit, a filled box like the buttons on the other sites */
+/* the logo: the blog's name in outfit on a filled square block, like ds/ in the corner of the contact site */
 .logo {
-    padding: 0.35rem 0.9rem 0.4rem;
-    border-radius: 3.125rem;
+    padding: 0.35rem 0.75rem 0.4rem;
     font: 900 1.25rem / 1 var(--font-display);
     letter-spacing: -0.01em;
 }
 
-/* the stripes after the logo become one thin line, like the lines between the rows on the other sites */
+/* the stripes after the logo become one thin line, like the lines of the frame on the other sites */
 .header-logo-container::after {
     height: var(--line-width);
     align-self: center;
@@ -95,37 +95,40 @@ main> header.content:not(.framed)> h1 {
     background: var(--line-color);
 }
 
-/* the menu: every link a pill, like the nav buttons on the other sites */
+/* the menu: small capitals with a slash between them, like "website / blog / git" on the contact site */
 .main-menu-items {
     gap: 0.5rem;
     align-items: center;
 
-    &>li>a {
-        display: inline-block;
-        padding: 0.2rem 0.85rem 0.25rem;
-        border: var(--line-width) solid var(--accent-color);
-        border-radius: 3.125rem;
+    /* a link: no line under it until you point at it (the theme button keeps its own look) */
+    &>li:not(.theme-selector)>a {
         font-size: 0.8125rem;
         font-weight: 700;
+        text-transform: uppercase;
         text-decoration: none;
-        transition: background-color 0.3s, color 0.3s;
+        text-underline-offset: 0.3em;
     }
 
-    /* pointing at a menu link: it fills in */
-    &>li>a:is(:hover, :focus-visible) {
-        background: var(--accent-color);
-        color: var(--background-color);
+    /* pointing at a link: only a thin line comes under it */
+    &>li:not(.theme-selector)>a:is(:hover, :focus-visible) {
+        text-decoration: underline var(--line-width);
+    }
+
+    /* the slash between two links (not before the theme picker) */
+    &>li:not(.theme-selector)+li:not(.theme-selector)::before {
+        content: "/";
+        margin-inline-end: 0.5rem;
+        color: var(--line-color);
     }
 }
 
-/* the theme picker's button: a pill too */
+/* the theme picker's button: a pill, one of the few round things, like who? and shell? on the contact site */
 .main-menu-items .theme-selector .theme-trigger {
     padding: 0.2rem 0.85rem 0.25rem;
     border: var(--line-width) solid var(--accent-color);
     border-radius: 3.125rem;
     font-size: 0.8125rem;
     font-weight: 700;
-    transition: background-color 0.3s, color 0.3s;
 
     /* pointing at it: it fills in */
     &:hover {
@@ -134,21 +137,27 @@ main> header.content:not(.framed)> h1 {
     }
 }
 
-/* the theme picker's list: a card with round corners instead of the hard shadow */
+/* the theme picker's list: a square box with a line and a hard grey shadow, no blur */
 .main-menu-items .theme-selector .theme-dropdown {
     margin-top: 0.4rem;
-    border: var(--line-width) solid var(--line-color);
-    border-radius: 0.75rem;
-    background: var(--surface);
-    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.35);
+    border: var(--line-width) solid var(--accent-color);
+    background: var(--background-color);
+    box-shadow: 0.25rem 0.25rem 0 var(--line-color);
 
-    /* its choices: round too */
+    /* its choices: square, they flip colours when pointed at */
     & a {
-        border-radius: 0.5rem;
+        border-radius: 0;
+        transition: none;
+
+        /* pointing at a choice: the colours flip */
+        &:hover {
+            background: var(--accent-color);
+            color: var(--background-color);
+        }
     }
 }
 
-/* the menu button on phones: a pill */
+/* the menu button on phones: a pill like the theme button */
 .main-menu-dropdown-button {
     border: var(--line-width) solid var(--accent-color);
     border-radius: 3.125rem;
@@ -156,22 +165,19 @@ main> header.content:not(.framed)> h1 {
     font: 700 0.8125rem var(--font-mono);
 }
 
-/* the menu that opens on phones: a card like the theme list */
+/* the menu that opens on phones: the same square box as the theme list */
 .main-menu-items:popover-open {
-    border: var(--line-width) solid var(--line-color);
-    border-radius: 0.75rem;
-    background: var(--surface);
-    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.35);
+    border: var(--line-width) solid var(--accent-color);
+    background: var(--background-color);
+    box-shadow: 0.25rem 0.25rem 0 var(--line-color);
 }
 
-/* CARDS */
-/* the framed intro (dias@stas:~/blog $) and other framed boxes: a card like { whoami } on the
-   contact site, no hard border */
+/* BOXES */
+/* the framed intro (dias@stas:~/blog $) and other framed boxes: a square cell with a thin line, like
+   the cells of the contact site */
 .framed {
     padding: clamp(1.1rem, 3vw, 1.75rem);
-    border: none;
-    border-radius: 1.25rem;
-    background: var(--surface);
+    border: var(--line-width) solid var(--line-color);
 
     /* its prompt line stays mono, like a terminal */
     & :is(h1, h2) {
@@ -182,7 +188,7 @@ main> header.content:not(.framed)> h1 {
 }
 
 /* POSTS */
-/* a post's title: big and heavy, in capitals, like the project names on the other sites */
+/* a post's title: big and heavy, in capitals, like the link names on the contact site */
 .post-title {
     padding-bottom: 0;
     border-bottom: none;
@@ -193,6 +199,18 @@ main> header.content:not(.framed)> h1 {
     /* the theme's second dotted line: gone */
     &::after {
         content: none;
+    }
+
+    /* the title is a link: no line under it until you point at it */
+    & a {
+        text-decoration: none;
+        text-decoration-thickness: 0.06em;
+        text-underline-offset: 0.08em;
+    }
+
+    /* pointing at the title: a line comes under it */
+    & a:is(:hover, :focus-visible) {
+        text-decoration-line: underline;
     }
 }
 
@@ -206,25 +224,32 @@ ul.post-meta {
     font-size: 0.8125rem;
 }
 
-/* tags and categories: each one a chip, like the stack chips on the other sites */
+/* tags and categories: small capitals with a slash between them, no boxes */
 .post-tags {
-    gap: 0.4rem;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
 
-    &>span:not([role="separator"]) {
-        padding: 0.05rem 0.65rem 0.1rem;
-        border: var(--line-width) solid var(--accent-color);
-        border-radius: 3.125rem;
-        font-size: 0.75rem;
-        font-weight: 700;
+    /* the slash between two tags */
+    &>span:not([role="separator"])+span:not([role="separator"])::before {
+        content: "/";
+        margin-inline-end: 0.5rem;
+        color: var(--line-color);
     }
 
-    /* the link inside a chip: no underline, the chip is the shape */
+    /* the link of a tag: no line under it until you point at it */
     & a {
         text-decoration: none;
     }
+
+    /* pointing at a tag: a thin line comes under it */
+    & a:is(:hover, :focus-visible) {
+        text-decoration: underline var(--line-width);
+    }
 }
 
-/* "read more": a filled button like GO on the other sites */
+/* "read more": a filled pill like GO on the other sites, the one round button of a post */
 .read-more {
     display: inline-block;
     margin-top: 0.5rem;
@@ -235,7 +260,6 @@ ul.post-meta {
     color: var(--background-color);
     font: 900 1rem / 1.2 var(--font-display);
     text-decoration: none;
-    transition: background-color 0.3s, color 0.3s;
 
     /* pointing at it: it flips to an outline */
     &:is(:hover, :focus-visible) {
@@ -244,24 +268,28 @@ ul.post-meta {
     }
 }
 
-/* the project cards on the projects page (styled in content/projects/_index.md): round corners like the cards */
+/* the project cards on the projects page (styled in content/projects/_index.md): square, like the cells */
 .proj-card {
-    border-radius: 0.75rem;
+    border-radius: 0;
 }
 
 /* CODE */
-/* inline code: a small rounded chip on the card colour */
+/* code and keys in space mono too, like everything else: the theme's fira code (about 80kb a weight)
+   then never downloads. the theme sets its font with !important, so this has to as well */
+:is(code, kbd) {
+    font-family: var(--font-mono) !important;
+}
+
+/* inline code: a small square chip on the card colour */
 :not(pre)>code {
     padding: 0.05rem 0.35rem;
     border: none;
-    border-radius: 0.35rem;
     background: var(--surface);
 }
 
-/* code blocks: a rounded card with the site's line */
+/* code blocks: a square box with the site's line */
 pre {
-    border: var(--line-width) solid color-mix(in srgb, var(--line-color) 50%, transparent);
-    border-radius: 0.75rem;
+    border: var(--line-width) solid var(--line-color);
 }
 
 /* quotes: a thick line on the left in the text colour */
@@ -269,26 +297,39 @@ blockquote {
     border-inline-start: 0.2rem solid var(--accent-color);
 }
 
-/* FOOTER */
-/* the feed and social links: round buttons with a line, filled when pointed at */
-.footer .socials .social-link {
-    border: var(--line-width) solid var(--line-color);
-    border-radius: 50%;
-    transition: background-color 0.3s, border-color 0.3s;
+/* FOOTER (templates/partials/footer.html) */
+/* the feed and the socials: square cells next to each other that share their lines */
+.footer .socials ul {
+    gap: 0;
 
-    /* pointing at one: the line goes away into the fill */
-    &:hover {
-        border-color: var(--accent-color);
+    /* every cell after the first loses its left line, so two cells never draw a double line */
+    & li+li .social-link {
+        border-inline-start: none;
     }
 }
 
-/* the copyright line: one filled bar, like the footer of the contact site */
+/* one social cell: a square with a thin line, its colours flip when pointed at */
+.footer .socials .social-link {
+    border: var(--line-width) solid var(--line-color);
+}
+
+/* the copyright: one filled bar, like the footer of the contact site, the name on the left and what
+   it is built with on the right */
 .footer .copyright {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
     padding: 0.4rem 1.15rem 0.45rem;
     border-radius: 3.125rem;
     background: var(--accent-color);
     color: var(--background-color);
     font-size: 0.75rem;
+
+    /* no "::" between the two halves, the space between them is enough */
+    &>span:not(:first-child)::before {
+        content: none;
+    }
 }
 
 /* PRELOADER (the same one as on the other sites, only the first time in this browser) */
@@ -378,59 +419,32 @@ blockquote {
     display: none;
 }
 
-/* CURSOR (mouse only): a dot on the pointer and a ring that glides after it (cursor.js) */
-.cursor-dot,
-.cursor-outline {
+/* CURSOR (mouse only): one small square right on the pointer (cursor.js) */
+.cursor-dot {
     display: none;
     pointer-events: none;
     position: fixed;
     top: 0;
     left: 0;
-    border-radius: 50%;
     z-index: 99;
-    /* inverts what is under it, so it shows on light and dark parts alike; a filter on its own
-       few pixels, not a blend mode, so the browser does not redraw the whole page every frame */
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem 0 0 -0.25rem;
+    /* inverts what is under it, so it shows on light and dark parts alike; a filter on its own few
+       pixels, not a blend mode, so the browser does not redraw the whole page every frame */
     -webkit-backdrop-filter: invert(1);
     backdrop-filter: invert(1);
     will-change: transform;
-    transition: opacity 0.3s;
+    /* the size change is done on the inside (scale on ::before would need a second box), so only
+       width, height and margin animate, and only briefly */
+    transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s;
 }
 
-/* the dot, centred on the pointer by its negative margin */
-.cursor-dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    margin: -0.225rem 0 0 -0.225rem;
-}
-
-/* how much of the middle of the ring is left alone, animated when it fills in */
-@property --cursor-hole {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: 0%;
-}
-
-/* the ring: only its edge inverts (the mask cuts out the middle) */
-.cursor-outline {
-    --cursor-hole: calc(100% - 0.125rem);
-    width: 1.875rem;
-    height: 1.875rem;
-    margin: -0.9375rem 0 0 -0.9375rem;
-    -webkit-mask: radial-gradient(closest-side, transparent var(--cursor-hole), #000 calc(var(--cursor-hole) + 0.05rem));
-    mask: radial-gradient(closest-side, transparent var(--cursor-hole), #000 calc(var(--cursor-hole) + 0.05rem));
-    transition: --cursor-hole 0.25s, opacity 0.3s;
-}
-
-/* over a link or button: the ring fills in and the dot fades, so it is clear what you can click */
-body.cursor-on-link {
-
-    .cursor-outline {
-        --cursor-hole: 0%;
-    }
-
-    .cursor-dot {
-        opacity: 0;
-    }
+/* over a link or button: the square grows a little, nothing else changes */
+body.cursor-on-link .cursor-dot {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin: -0.4375rem 0 0 -0.4375rem;
 }
 
 /* mouse only: the real cursor hides once the custom one has appeared */
@@ -442,32 +456,23 @@ body.cursor-on-link {
     }
 
     /* the custom cursor shows */
-    body.cursor-visible {
-
-        .cursor-dot,
-        .cursor-outline {
-            display: block;
-        }
+    body.cursor-visible .cursor-dot {
+        display: block;
     }
 
     /* the mouse has left the window: the cursor fades out */
-    body.cursor-away {
-
-        .cursor-dot,
-        .cursor-outline {
-            opacity: 0;
-        }
+    body.cursor-away .cursor-dot {
+        opacity: 0;
     }
 }
 
-/* less motion: no blinking caret, no colour fades */
+/* less motion: no blinking caret, the cursor changes size at once */
 @media (prefers-reduced-motion: reduce) {
     .preloader .caret {
         animation: none;
     }
 
-    .read-more,
-    .main-menu-items>li>a {
+    .cursor-dot {
         transition: none;
     }
 }

@@ -38,15 +38,16 @@ zola build                 # output in public/
 
 ## Theming
 
-The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Space Mono for text, Outfit for titles, pills for the menu and tags, a rounded card for the intro, a filled footer bar, the same preloader (first visit in a browser only) and, on desktop, the same custom cursor. All of it sits on top of Terminus, which stays untouched:
+The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Space Mono for text and code, Outfit for titles, square cells with thin lines like the contact page, only a few round things (the theme button, read more and the footer bar), the same preloader (first visit in a browser only) and, on desktop, a small square cursor. All of it sits on top of Terminus, which stays untouched:
 
 | File | What it does |
 |---|---|
 | `static/css/custom-palette.css` | the colours of the two schemes |
-| `static/css/errornoslash.css` | fonts, pills, cards, footer, preloader and cursor |
+| `static/css/errornoslash.css` | fonts, header, boxes, posts, code, footer, preloader and cursor |
 | `static/fonts/` | Outfit and Space Mono (SIL Open Font License, see the `-OFL.txt` files) |
-| `static/js/preloader.js`, `static/js/cursor.js` | the preloader and the cursor, copies of the portfolio's |
+| `static/js/preloader.js`, `static/js/cursor.js` | the preloader (a copy of the portfolio's) and the small square cursor |
 | `templates/base.html` | the theme's base template plus the fonts, the preloader and the cursor |
+| `templates/partials/footer.html` | the footer: the socials as square cells and the copyright bar (shadows the theme's) |
 
 | Scheme | Background | Text | Accent |
 |---|---|---|---|
