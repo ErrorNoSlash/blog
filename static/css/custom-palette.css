@@ -1,15 +1,22 @@
-/* errornoslash dark — matches portfolio */
+/* errornoslash dark: the same palette as hello.errornoslash.be and contact.errornoslash.be */
 :root:has(body[data-theme="errorno-dark"]) {
     --background-color: #040507;
-    --text-color: #AEB5B8;
-    --accent-color: #e3e3e3;
-    --footnote-color: rgba(174, 181, 184, 0.6);
+    --text-color: #ececec;
+    --accent-color: #ececec;
+    --footnote-color: rgba(236, 236, 236, 0.6);
+    /* the extra colours the site styles use (errornoslash.css) */
+    --surface: #1c1c1c;
+    --line-color: #8a8a8a;
+    color-scheme: dark;
 }
 
-/* errornoslash light — portfolio grey as background, easy on the eyes */
+/* errornoslash light: the light theme of the other sites */
 :root:has(body[data-theme="errorno-light"]) {
-    --background-color: #AEB5B8;
-    --text-color: #2A2F32;
-    --accent-color: #040507;
-    --footnote-color: rgba(4, 5, 7, 0.55);
+    --background-color: #e4e4e4;
+    --text-color: #1a1a1a;
+    --accent-color: #1a1a1a;
+    --footnote-color: rgba(26, 26, 26, 0.6);
+    --surface: #f6f6f6;
+    --line-color: #6f6f6f;
+    color-scheme: light;
 }

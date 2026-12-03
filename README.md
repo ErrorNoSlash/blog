@@ -38,14 +38,22 @@ zola build                 # output in public/
 
 ## Theming
 
-Terminus routes every color through four CSS variables per scheme. Two custom schemes live in `static/css/custom-palette.css`:
+The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Space Mono for text, Outfit for titles, pills for the menu and tags, a rounded card for the intro, a filled footer bar, the same preloader (first visit in a browser only) and, on desktop, the same custom cursor. All of it sits on top of Terminus, which stays untouched:
+
+| File | What it does |
+|---|---|
+| `static/css/custom-palette.css` | the colours of the two schemes |
+| `static/css/errornoslash.css` | fonts, pills, cards, footer, preloader and cursor |
+| `static/fonts/` | Outfit and Space Mono (SIL Open Font License, see the `-OFL.txt` files) |
+| `static/js/preloader.js`, `static/js/cursor.js` | the preloader and the cursor, copies of the portfolio's |
+| `templates/base.html` | the theme's base template plus the fonts, the preloader and the cursor |
 
 | Scheme | Background | Text | Accent |
 |---|---|---|---|
-| `errorno-dark` (default) | `#040507` | `#AEB5B8` | `#e3e3e3` |
-| `errorno-light` | `#AEB5B8` | `#2A2F32` | `#040507` |
+| `errorno-dark` (default) | `#040507` | `#ececec` | `#ececec` |
+| `errorno-light` | `#e4e4e4` | `#1a1a1a` | `#1a1a1a` |
 
-The nav has a scheme picker (persisted in localStorage). Its scheme list is defined in `static/js/theme-switcher.js`, which **shadows the theme's copy** — Zola prefers same-path site files over theme files. If the submodule is updated (`git submodule update --remote themes/terminus`), diff the shadowed file against upstream in case the switcher script changed.
+The nav has a scheme picker (persisted in localStorage). Its scheme list is defined in `static/js/theme-switcher.js`, which **shadows the theme's copy** — Zola prefers same-path site files over theme files. If the submodule is updated (`git submodule update --remote themes/terminus`), diff the shadowed file and `templates/base.html` against upstream in case they changed.
 
 To adjust colors, edit the variables in `static/css/custom-palette.css`; scheme names there must match the keys in `theme-switcher.js` and `color_scheme` in `zola.toml`.
 

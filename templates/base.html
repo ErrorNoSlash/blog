@@ -11,8 +11,20 @@
     {% include "partials/content_security_policy.html" %}
     <title>{%- block title -%}{{ config.title }}{%- endblock -%}</title>
 
-    <link rel="preload" href="{{ get_url(path="fonts/FiraCode-Regular.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="{{ get_url(path="fonts/FiraCode-Bold.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
+    {#- runs before the page is drawn: whether the preloader already played in this browser (preloader.js) -#}
+    <script>
+        try {
+            if (window.name === "preloaderSeen" || sessionStorage.getItem("preloaderSeen") || localStorage.getItem("preloaderSeen")) document.documentElement.classList.add("has-loaded");
+            const navigation = performance.getEntriesByType("navigation")[0];
+            if (navigation && navigation.type === "back_forward") document.documentElement.classList.add("has-loaded");
+        } catch (error) { }
+    </script>
+    <noscript><style>.preloader { display: none; }</style></noscript>
+
+    {#- the fonts of the other sites: space mono for text, outfit for titles (css/errornoslash.css) -#}
+    <link rel="preload" href="{{ get_url(path="fonts/space-mono-400.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="{{ get_url(path="fonts/space-mono-700.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="{{ get_url(path="fonts/outfit-900.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ get_url(path="css/style.css", cachebust=true) }}">
     {%- for stylesheet in config.extra.stylesheets | default(value=[]) | concat(with=section.extra.stylesheets | default(value=[])) | concat(with=page.extra.stylesheets | default(value=[])) %}
     <link rel="stylesheet" href="{{ get_url(path=stylesheet, cachebust=true) }}">
@@ -29,6 +41,8 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ config.extra.favicon_emoji }}</text></svg>">
     {%- endif %}
 
+    <script src="{{ get_url(path="js/preloader.js", cachebust=true) }}" defer></script>
+    <script src="{{ get_url(path="js/cursor.js", cachebust=true) }}" defer></script>
     {%- if config.extra.close_responsive_menu_on_resize %}
     <script src="{{ get_url(path="js/auto-close-popover-on-resize.js", cachebust=true) }}" defer></script>
     {%- endif %}
@@ -71,8 +85,8 @@
     {% block robots -%}
     <meta name="robots" content="index, follow">
     {%- endblock %}
-    <meta name="theme-color" content="#211f1a">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#040507">
+    <meta name="color-scheme" content="dark light">
 
     {# Social media meta tags -#}
     {#- FIXME: Refactor all of these to blocks/set-blocks when Tera V2 is available. -#}
@@ -178,6 +192,21 @@
 </head>
 
 <body class="layout-{{ config.extra.layout }}" data-theme="{{ config.extra.color_scheme | default(value = "terminus") }}">
+    {#- preloader: only the first time in this browser (preloader.js), like the other sites -#}
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader-frame">
+            <div class="preloader-box">
+                <p class="preloader-text">dias@stas:~/blog $ loading<span class="caret"></span></p>
+                <div class="preloader-bar"><span class="preloader-fill" id="preloader-fill"></span></div>
+                <p class="preloader-count"><span id="preloader-count">0</span>%</p>
+            </div>
+        </div>
+    </div>
+
+    {#- custom cursor, mouse only (cursor.js) -#}
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
     <header class="header">
         {% filter indent -%}{%- filter indent -%}
         {%- block header -%}

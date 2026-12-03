@@ -36,7 +36,7 @@ show_default_author = false
 
 color_scheme = "errorno-dark"
 color_scheme_switcher = true
-stylesheets = ["css/custom-palette.css"]
+stylesheets = ["css/custom-palette.css", "css/errornoslash.css"]
 
 main_menu = [
     { name = "blog", url = "blog", trailing_slash = true },
