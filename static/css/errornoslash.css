@@ -545,7 +545,7 @@ blockquote {
     /* each half on one line: the name and the year lined up on their text, the chips side by side */
     &>span {
         display: inline-flex;
-        align-items: baseline;
+        align-items: center;
         gap: 0.35rem;
     }
 
@@ -565,7 +565,8 @@ blockquote {
     /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at
        (its motion is in BUTTONS IN MOTION) */
     .footer-chip {
-        padding: 0.2rem 0.65rem 0.25rem;
+        /* space mono sits a little high in its line, so a little more room on top than below */
+        padding: 0.2625rem 0.65rem 0.1875rem;
         border-radius: var(--pill-radius);
         background: var(--background-color);
         box-shadow: inset 0 0 0 var(--line-width) var(--background-color);

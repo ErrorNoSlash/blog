@@ -30,6 +30,6 @@
 {#- the footer bar: the name and the year on the left, small chips on the right (the same bar as on the other
     sites): what it is built with, and back to the top (not on the 404 page, it never scrolls) -#}
 <div class="footer-pill">
-    <span><b>{{ config.author }}</b> <small>&copy; <time>{{ now() | date(format="%Y") }}</time></small></span>
+    <span><b>{{ config.author }}</b> <small>&copy;<time>{{ now() | date(format="%Y") }}</time></small></span>
     <span><a class="footer-chip" href="https://www.getzola.org" title="built with zola">zola</a> {% if current_path is defined %}<a class="footer-chip" href="#">top</a>{% endif %}</span>
 </div>
