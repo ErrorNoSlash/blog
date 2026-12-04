@@ -731,7 +731,8 @@ blockquote {
     }
 }
 
-/* CURSOR (mouse only): one small square right on the pointer (cursor.js) */
+/* CURSOR (mouse only, the same on the blog and the docs; cursor.js): a small square on the pointer, a thin
+   frame round it over things you can click, a text caret over text. in px, so it is the same size on both */
 .cursor-dot {
     display: none;
     pointer-events: none;
@@ -739,30 +740,76 @@ blockquote {
     top: 0;
     left: 0;
     z-index: var(--z-cursor);
-    width: 0.5rem;
-    height: 0.5rem;
-    margin: -0.25rem 0 0 -0.25rem;
-    /* inverts what is under it, so it shows on light and dark parts alike; a filter on its own few
-       pixels, not a blend mode, so the browser does not redraw the whole page every frame */
-    -webkit-backdrop-filter: invert(1);
-    backdrop-filter: invert(1);
+    /* only a point: the shapes are drawn by its two halves below, centred on it */
+    width: 0;
+    height: 0;
     will-change: transform;
-    /* it's a popover (cursor.js, to stay over menus in the top layer): none of the browser's popover box */
+    /* it's a popover (cursor.js, to stay over menus and search in the top layer): none of the browser's popover box */
     inset: 0 auto auto 0;
+    margin: 0;
     padding: 0;
     border: 0;
     overflow: visible;
     background: none;
-    /* the size change is done on the inside (scale on ::before would need a second box), so only
-       width, height and margin animate, and only briefly */
-    transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s;
 }
 
-/* over a link or button: the square grows a little, nothing else changes */
-body.cursor-on-link .cursor-dot {
-    width: 0.875rem;
-    height: 0.875rem;
-    margin: -0.4375rem 0 0 -0.4375rem;
+/* both halves invert what is under them, so they show on light and dark parts alike; a filter on their own
+   few pixels, not a blend mode, so the browser does not redraw the whole page every frame */
+.cursor-dot::before,
+.cursor-dot::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    /* only size, place, fade and the press animate, and only briefly */
+    transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s, transform 0.1s;
+}
+
+/* the square itself */
+.cursor-dot::after {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+}
+
+/* the frame: a 1px outline (the clip cuts a hole the size of its inside), folded into the square at rest */
+.cursor-dot::before {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 1px, 1px 1px);
+}
+
+/* over a link or button: the frame opens round the pointer */
+.cursor-dot[data-mode="link"]::before {
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    opacity: 1;
+}
+
+/* and the square shrinks to a point in the middle of it */
+.cursor-dot[data-mode="link"]::after {
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+}
+
+/* over text: the square narrows into a caret a line high, so you see where a selection starts */
+.cursor-dot[data-mode="text"]::after {
+    width: 2px;
+    height: 18px;
+    margin: -9px 0 0 -1px;
+}
+
+/* pressing the button: both shapes sink in a little */
+.cursor-dot[data-down]::before,
+.cursor-dot[data-down]::after {
+    transform: scale(0.75);
 }
 
 /* mouse only: the real cursor hides once the custom one has appeared, also on the page edges left
@@ -779,8 +826,10 @@ body.cursor-on-link .cursor-dot {
         display: block;
     }
 
-    /* the mouse has left the window: the cursor fades out */
-    body.cursor-away .cursor-dot {
+    /* the mouse has left the window: both shapes fade out (on the halves, the filters stop working on a
+       box that fades as a whole) */
+    body.cursor-away .cursor-dot::before,
+    body.cursor-away .cursor-dot::after {
         opacity: 0;
     }
 }
@@ -791,7 +840,8 @@ body.cursor-on-link .cursor-dot {
         animation: none;
     }
 
-    .cursor-dot {
+    .cursor-dot::before,
+    .cursor-dot::after {
         transition: none;
     }
 
