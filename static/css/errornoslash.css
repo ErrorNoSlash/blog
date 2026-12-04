@@ -45,6 +45,24 @@
     --line: var(--line-width) solid var(--line-color);
     /* the round ends of the few pills */
     --pill-radius: 3.125rem;
+    /* motion: quick at the start, a soft landing (the theme switch) */
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* switching between light and dark (theme-switcher.js): no element fades its own colours for those two
+   frames, the whole page changes at once */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+}
+
+/* the switch itself: no cross-fade, theme-switcher.js grows the new colours out of the button as a circle */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }
 
 /* PAGE */
