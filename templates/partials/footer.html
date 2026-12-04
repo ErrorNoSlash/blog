@@ -27,8 +27,9 @@
 </address>
 {% endif -%}
 
-{#- the year and the name on the left, what it is built with on the right -#}
+{#- the name and the year on the left, the links as small chips on the right: what it is built with,
+    and back to the top -#}
 <p class="copyright">
-    <span>&copy;<time>{{ now() | date(format="%Y") }}</time> - {{ config.author }}</span>
-    <span>built with <a href="https://www.getzola.org">zola</a></span>
+    <span><b>{{ config.author }}</b> <small>&copy; <time>{{ now() | date(format="%Y") }}</time></small></span>
+    <span><a href="https://www.getzola.org" title="built with zola">zola</a> <a href="#">top</a></span>
 </p>
