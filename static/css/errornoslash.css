@@ -301,8 +301,8 @@ ul.post-meta {
     border-radius: 0;
 }
 
-/* MORE POSTS (templates/page.html): the older post on the left, the newer on the right, as two square
-   cells that share their line, under a small label with a line after it */
+/* MORE POSTS (templates/page.html): a small label with a line after it, then one row per post (newer,
+   older): which way, the name, the date. rows share their lines, so one row or two look the same */
 .post-navigation {
     margin-top: 3rem;
 }
@@ -312,7 +312,7 @@ ul.post-meta {
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin: 0 0 1rem;
+    margin: 0 0 0.5rem;
     font: 700 0.75rem var(--font-mono);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -326,59 +326,69 @@ ul.post-meta {
     }
 }
 
-/* the two cells side by side, one cell keeps its own side when the other is missing */
-.post-navigation-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    padding-bottom: 0;
+/* the rows: no bullets, a line under each one */
+.post-navigation-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    /* one row */
+    &>li {
+        margin: 0;
+        border-bottom: var(--line);
+    }
 }
 
-/* one cell: which way it goes on top, the name of the post under it */
+/* one post: which way on the left, the name in the middle, the date on the right */
 .post-navigation-link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1rem 1.25rem;
-    border: var(--line);
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
     text-decoration: none;
 
-    /* the older post always on the left, its text against the left edge */
-    &.is-older {
-        grid-column: 1;
-        text-align: start;
-        align-items: flex-start;
-    }
-
-    /* the newer post always on the right, its text against the right edge; the line between two
-       cells is drawn once */
-    &.is-newer {
-        grid-column: 2;
-        text-align: end;
-        align-items: flex-end;
-
-        &:not(:first-child) {
-            border-inline-start: none;
+    /* pointing at a row: the name gets a line under it and the quiet parts come up a little */
+    &:is(:hover, :focus-visible) {
+        .post-navigation-name {
+            text-decoration: underline var(--line-width);
+            text-underline-offset: 0.15em;
         }
-    }
 
-    /* pointing at a cell: only the name gets a line under it */
-    &:is(:hover, :focus-visible) .post-navigation-name {
-        text-decoration: underline var(--line-width);
-        text-underline-offset: 0.15em;
+        :is(.post-navigation-direction, .post-navigation-date) {
+            color: var(--text-color);
+        }
     }
 }
 
-/* "older" or "newer": small and quiet */
-.post-navigation-direction {
-    font-size: 0.75rem;
+/* "newer" or "older" and the date: small, quiet capitals */
+.post-navigation-direction,
+.post-navigation-date {
     color: var(--footnote-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 /* the name of the post: heavy, in capitals, like the post titles but smaller */
 .post-navigation-name {
     font: 900 clamp(1rem, 1.8vw, 1.2rem) / 1.15 var(--font-display);
     text-transform: uppercase;
+}
+
+/* phones: which way and the date on one line, the name under them over the whole width */
+@media (max-width: 684px) {
+    .post-navigation-link {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 0.25rem;
+    }
+
+    /* the name on its own line, under the other two */
+    .post-navigation-name {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
 }
 
 /* CODE */

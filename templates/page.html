@@ -33,24 +33,30 @@
 {%- filter indent -%}{%- filter indent %}
 </article>
 {%- if page.lower or page.higher %}
-{#- more posts: two square cells, the older post on the left and the newer one on the right
-    (page.higher is the older post, page.lower the newer one: the blog is sorted newest first) -#}
+{#- more posts: one row per neighbouring post, the newer one first (page.lower is the newer post, page.higher
+    the older one: the blog is sorted newest first). one row or two, the list looks the same -#}
 <nav class="post-navigation" aria-label="More posts">
     <h2 class="post-navigation-title">more posts</h2>
-    <div class="post-navigation-buttons">
-        {%- if page.higher %}
-        <a class="post-navigation-link is-older" rel="prev" href="{{ page.higher.permalink | safe }}">
-            <span class="post-navigation-direction">&larr; older</span>
-            <span class="post-navigation-name">{{- page.higher.title | truncate(length=100, end="…") -}}</span>
-        </a>
-        {%- endif %}
+    <ul class="post-navigation-list">
         {%- if page.lower %}
-        <a class="post-navigation-link is-newer" rel="next" href="{{ page.lower.permalink | safe }}">
-            <span class="post-navigation-direction">newer &rarr;</span>
-            <span class="post-navigation-name">{{- page.lower.title | truncate(length=100, end="…") -}}</span>
-        </a>
+        <li>
+            <a class="post-navigation-link" rel="next" href="{{ page.lower.permalink | safe }}">
+                <span class="post-navigation-direction">newer</span>
+                <span class="post-navigation-name">{{- page.lower.title | truncate(length=100, end="…") -}}</span>
+                <time class="post-navigation-date" datetime="{{ page.lower.date }}">{{ post_macros::date(value=page.lower.date) }}</time>
+            </a>
+        </li>
         {%- endif %}
-    </div>
+        {%- if page.higher %}
+        <li>
+            <a class="post-navigation-link" rel="prev" href="{{ page.higher.permalink | safe }}">
+                <span class="post-navigation-direction">older</span>
+                <span class="post-navigation-name">{{- page.higher.title | truncate(length=100, end="…") -}}</span>
+                <time class="post-navigation-date" datetime="{{ page.higher.date }}">{{ post_macros::date(value=page.higher.date) }}</time>
+            </a>
+        </li>
+        {%- endif %}
+    </ul>
 </nav>
 {%- endif %}
 {% include "partials/comments.html" -%}
