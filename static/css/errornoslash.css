@@ -38,6 +38,16 @@
 
 /* the names the rules below use, the same as on the other sites */
 :root {
+    /* the layers, the same on every site: bootstrap's z-index scale (the usual one), with the full-screen
+       covers above it and the custom cursor above everything. small numbers (-1 to 10) inside one part
+       only order that part's own pieces */
+    --z-sticky: 1020;
+    --z-modal: 1055;
+    --z-toast: 1090;
+    --z-preloader: 1100;
+    --z-curtain: 1110;
+    --z-rotate: 1120;
+    --z-cursor: 2147483647;
     --font-display: "Outfit", "Arial Black", Arial, sans-serif;
     --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
     --line-width: 0.0625rem;
@@ -601,7 +611,7 @@ blockquote {
 .preloader {
     position: fixed;
     inset: 0;
-    z-index: 90;
+    z-index: var(--z-preloader);
     display: flex;
     padding: clamp(0.5rem, 2vw, 1.5rem);
     background: var(--background-color);
@@ -728,7 +738,7 @@ blockquote {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 99;
+    z-index: var(--z-cursor);
     width: 0.5rem;
     height: 0.5rem;
     margin: -0.25rem 0 0 -0.25rem;
@@ -737,6 +747,12 @@ blockquote {
     -webkit-backdrop-filter: invert(1);
     backdrop-filter: invert(1);
     will-change: transform;
+    /* it's a popover (cursor.js, to stay over menus in the top layer): none of the browser's popover box */
+    inset: 0 auto auto 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
     /* the size change is done on the inside (scale on ::before would need a second box), so only
        width, height and margin animate, and only briefly */
     transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s;
