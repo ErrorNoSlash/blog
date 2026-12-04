@@ -301,8 +301,9 @@ ul.post-meta {
     border-radius: 0;
 }
 
-/* MORE POSTS (templates/page.html): a small label with a line after it, then one row per post (newer,
-   older): which way, the name, the date. rows share their lines, so one row or two look the same */
+/* MORE POSTS (templates/page.html): a small label with a line after it, then one card per post (newer,
+   older), filled with the card colour and drawn with the site's thin line. which way and the date on top,
+   the name under them. the cards stack, so one or two look the same */
 .post-navigation {
     margin-top: 3rem;
 }
@@ -312,7 +313,7 @@ ul.post-meta {
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.75rem;
     font: 700 0.75rem var(--font-mono);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -326,44 +327,44 @@ ul.post-meta {
     }
 }
 
-/* the rows: no bullets, a line under each one */
+/* the cards, one under the other, no bullets */
 .post-navigation-list {
+    display: grid;
+    gap: 0.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
 
-    /* one row */
+    /* one card */
     &>li {
         margin: 0;
-        border-bottom: var(--line);
     }
 }
 
-/* one post: which way on the left, the name in the middle, the date on the right */
+/* one post: which way and the date on the first line, the name over the whole width under them */
 .post-navigation-link {
     display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.9rem 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.35rem;
+    padding: 1rem 1.25rem;
+    border: var(--line);
+    background: var(--surface);
     text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
 
-    /* pointing at a row: the name gets a line under it and the quiet parts come up a little */
+    /* pointing at a card: it lifts a little onto a hard grey shadow, like the theme list, and its line
+       takes the text colour */
     &:is(:hover, :focus-visible) {
-        .post-navigation-name {
-            text-decoration: underline var(--line-width);
-            text-underline-offset: 0.15em;
-        }
-
-        :is(.post-navigation-direction, .post-navigation-date) {
-            color: var(--text-color);
-        }
+        border-color: var(--accent-color);
+        transform: translate(-0.25rem, -0.25rem);
+        box-shadow: 0.25rem 0.25rem 0 var(--line-color);
     }
 }
 
-/* "newer" or "older" and the date: small, quiet capitals */
+/* "newer" or "older" and the date: small, quiet capitals on the first line */
 .post-navigation-direction,
 .post-navigation-date {
+    grid-row: 1;
     color: var(--footnote-color);
     font-size: 0.75rem;
     font-weight: 700;
@@ -371,24 +372,17 @@ ul.post-meta {
     text-transform: uppercase;
 }
 
-/* the name of the post: heavy, in capitals, like the post titles but smaller */
-.post-navigation-name {
-    font: 900 clamp(1rem, 1.8vw, 1.2rem) / 1.15 var(--font-display);
-    text-transform: uppercase;
+/* the date against the right edge */
+.post-navigation-date {
+    justify-self: end;
 }
 
-/* phones: which way and the date on one line, the name under them over the whole width */
-@media (max-width: 684px) {
-    .post-navigation-link {
-        grid-template-columns: minmax(0, 1fr) auto;
-        row-gap: 0.25rem;
-    }
-
-    /* the name on its own line, under the other two */
-    .post-navigation-name {
-        grid-column: 1 / -1;
-        grid-row: 2;
-    }
+/* the name of the post: heavy, in capitals, like the post titles but smaller, under the first line */
+.post-navigation-name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font: 900 clamp(1rem, 1.8vw, 1.2rem) / 1.15 var(--font-display);
+    text-transform: uppercase;
 }
 
 /* CODE */
@@ -593,5 +587,14 @@ body.cursor-on-link .cursor-dot {
 
     .cursor-dot {
         transition: none;
+    }
+
+    /* the more posts cards show their line and shadow without moving */
+    .post-navigation-link {
+        transition: none;
+
+        &:is(:hover, :focus-visible) {
+            transform: none;
+        }
     }
 }

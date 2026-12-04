@@ -48,7 +48,7 @@ The design matches my [portfolio](https://hello.errornoslash.be) and [contact pa
 | `static/js/preloader.js`, `static/js/cursor.js` | the preloader (a copy of the portfolio's) and the small square cursor |
 | `templates/base.html` | the theme's base template plus the fonts, the preloader and the cursor |
 | `templates/partials/footer.html` | the footer: the socials as square cells and the copyright bar (shadows the theme's) |
-| `templates/page.html` | the theme's post page with a cleaner "more posts" (one row per post: newer, older, with the date) |
+| `templates/page.html` | the theme's post page with a cleaner "more posts" (one card per post: newer, older, with the date) |
 | `templates/macros/post.html` | the theme's post macros, "read more" without the arrow |
 
 | Scheme | Background | Text | Accent |
