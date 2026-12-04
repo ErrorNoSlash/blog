@@ -565,13 +565,15 @@ blockquote {
     /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at
        (its motion is in BUTTONS IN MOTION) */
     .footer-chip {
-        /* space mono sits a little high in its line, so a little more room on top than below */
-        padding: 0.2625rem 0.65rem 0.1875rem;
+        padding: 0.225rem 0.65rem;
         border-radius: var(--pill-radius);
         background: var(--background-color);
         box-shadow: inset 0 0 0 var(--line-width) var(--background-color);
         color: var(--text-color);
-        font: 700 0.6875rem / 1.2 var(--font-mono);
+        /* outfit, like the name: it sits in the middle of its line the same way in every browser (space mono sits
+           higher in chrome than in firefox) */
+        font: 700 0.75rem / 1.1 var(--font-display);
+        letter-spacing: 0.02em;
         text-decoration: none;
 
         /* the narrowest phones: a little slimmer */
