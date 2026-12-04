@@ -41,7 +41,10 @@
     --font-display: "Outfit", "Arial Black", Arial, sans-serif;
     --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
     --line-width: 0.0625rem;
-    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* the thin line around cells and between rows */
+    --line: var(--line-width) solid var(--line-color);
+    /* the round ends of the few pills */
+    --pill-radius: 3.125rem;
 }
 
 /* PAGE */
@@ -127,7 +130,7 @@ main> header.content:not(.framed)> h1 {
 .main-menu-items .theme-selector .theme-trigger {
     padding: 0.2rem 0.85rem 0.25rem;
     border: var(--line-width) solid var(--accent-color);
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     font-size: 0.8125rem;
     font-weight: 700;
 
@@ -161,7 +164,7 @@ main> header.content:not(.framed)> h1 {
 /* the menu button on phones: a pill like the theme button */
 .main-menu-dropdown-button {
     border: var(--line-width) solid var(--accent-color);
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     padding: 0.2rem 0.85rem 0.25rem;
     font: 700 0.8125rem var(--font-mono);
 }
@@ -178,7 +181,7 @@ main> header.content:not(.framed)> h1 {
    the cells of the contact site */
 .framed {
     padding: clamp(1.1rem, 3vw, 1.75rem);
-    border: var(--line-width) solid var(--line-color);
+    border: var(--line);
 
     /* its prompt line stays mono, like a terminal */
     & :is(h1, h2) {
@@ -241,7 +244,7 @@ main> header.content:not(.framed)> h1 {
 
 /* the line between posts in a list: the site's line colour */
 .post:not(:last-of-type) {
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 }
 
 /* date and reading time: small and quiet */
@@ -280,7 +283,7 @@ ul.post-meta {
     margin-top: 0.5rem;
     padding: 0.25rem 1.1rem 0.3rem;
     border: var(--line-width) solid var(--accent-color);
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     background: var(--accent-color);
     color: var(--background-color);
     font: 900 1rem / 1.2 var(--font-display);
@@ -337,7 +340,7 @@ ul.post-meta {
     flex-direction: column;
     gap: 0.35rem;
     padding: 1rem 1.25rem;
-    border: var(--line-width) solid var(--line-color);
+    border: var(--line);
     text-decoration: none;
 
     /* the older post always on the left, its text against the left edge */
@@ -394,7 +397,7 @@ ul.post-meta {
 
 /* code blocks: a square box with the site's line */
 pre {
-    border: var(--line-width) solid var(--line-color);
+    border: var(--line);
 }
 
 /* quotes: a thick line on the left in the text colour */
@@ -415,7 +418,7 @@ blockquote {
 
 /* one social cell: a square with a thin line, its colours flip when pointed at */
 .footer .socials .social-link {
-    border: var(--line-width) solid var(--line-color);
+    border: var(--line);
 }
 
 /* the copyright: one filled bar, like the footer of the contact site, the name on the left and what
@@ -426,7 +429,7 @@ blockquote {
     justify-content: space-between;
     gap: 0 1rem;
     padding: 0.4rem 1.15rem 0.45rem;
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     background: var(--accent-color);
     color: var(--background-color);
     font-size: 0.75rem;
@@ -460,7 +463,7 @@ blockquote {
         display: grid;
         place-items: center;
         padding: 1rem;
-        border: var(--line-width) solid var(--line-color);
+        border: var(--line);
     }
 
     /* the line, the bar and the count, one under the other */
@@ -480,7 +483,7 @@ blockquote {
         height: 1.375rem;
         padding: 0.1875rem;
         border: var(--line-width) solid var(--text-color);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
     }
 
     /* the part of the bar that fills up */
@@ -488,7 +491,7 @@ blockquote {
         display: block;
         width: 0;
         height: 100%;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--text-color);
     }
 
