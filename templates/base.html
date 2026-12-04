@@ -216,6 +216,31 @@
     <main id="main">
         {% block main %}{% endblock %}
     </main>
+    {%- if current_path is defined and current_path == "/" %}
+    {#- front page: the intro fills the first screen, like the hero of the other sites, once the posts and the
+        footer under it are at least a screen tall (before that there is nothing to scroll to). it runs here,
+        before the page is first drawn, so nothing jumps (css/errornoslash.css, FRONT PAGE) -#}
+    <script>
+        (function () {
+            const intro = document.querySelector("main > .framed:first-child");
+            if (!intro) return;
+
+            // measures without the hero, then turns it on if what comes under the intro fills a screen
+            function fitHero() {
+                document.body.classList.remove("has-hero");
+                const introTop = intro.getBoundingClientRect().top + window.scrollY;
+                const belowIntro = document.documentElement.scrollHeight - (introTop + intro.offsetHeight);
+                document.body.style.setProperty("--hero-top", introTop + "px");
+                document.body.classList.toggle("has-hero", belowIntro >= window.innerHeight);
+            }
+
+            fitHero();
+            window.addEventListener("resize", fitHero);
+            // the fonts can change the height of the posts once they are in
+            if (document.fonts) document.fonts.ready.then(fitHero);
+        })();
+    </script>
+    {%- endif %}
     <footer class="footer">
         {% filter indent -%}{%- filter indent -%}
         {%- block footer -%}

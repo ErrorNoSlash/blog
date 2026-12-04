@@ -48,13 +48,15 @@ The design matches my [portfolio](https://hello.errornoslash.be) and [contact pa
 | `static/js/preloader.js`, `static/js/cursor.js` | the preloader (a copy of the portfolio's) and the small square cursor |
 | `templates/base.html` | the theme's base template plus the fonts, the preloader and the cursor |
 | `templates/partials/footer.html` | the footer: the socials as square cells and the copyright bar (shadows the theme's) |
+| `templates/page.html` | the theme's post page with a cleaner "more posts" (older left, newer right) |
+| `templates/macros/post.html` | the theme's post macros, "read more" without the arrow |
 
 | Scheme | Background | Text | Accent |
 |---|---|---|---|
 | `errorno-dark` (default) | `#040507` | `#ececec` | `#ececec` |
 | `errorno-light` | `#e4e4e4` | `#1a1a1a` | `#1a1a1a` |
 
-The nav has a scheme picker (persisted in localStorage). Its scheme list is defined in `static/js/theme-switcher.js`, which **shadows the theme's copy** — Zola prefers same-path site files over theme files. If the submodule is updated (`git submodule update --remote themes/terminus`), diff the shadowed file and `templates/base.html` against upstream in case they changed.
+The nav has a scheme picker (persisted in localStorage). Its scheme list is defined in `static/js/theme-switcher.js`, which **shadows the theme's copy** — Zola prefers same-path site files over theme files. If the submodule is updated (`git submodule update --remote themes/terminus`), diff the shadowed files (`static/js/theme-switcher.js` and everything in `templates/`) against upstream in case they changed.
 
 To adjust colors, edit the variables in `static/css/custom-palette.css`; scheme names there must match the keys in `theme-switcher.js` and `color_scheme` in `zola.toml`.
 

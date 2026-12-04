@@ -70,11 +70,12 @@ main :is(h1, h2, h3, h4) {
     letter-spacing: -0.01em;
 }
 
-/* a page's own title (archive, tags, projects): big and heavy, in capitals, like the post titles */
+/* a page's own title (archive, tags, projects): heavy, in capitals, a little bigger than the post titles,
+   about the size the theme had */
 main> h1,
 main> header.content:not(.framed)> h1 {
     margin-bottom: 0.5rem;
-    font: 900 clamp(2rem, 6vw, 3.5rem) / 1 var(--font-display);
+    font: 900 clamp(1.6rem, 3vw, 2rem) / 1.1 var(--font-display);
     letter-spacing: -0.02em;
     text-transform: uppercase;
 }
@@ -187,12 +188,36 @@ main> header.content:not(.framed)> h1 {
     }
 }
 
+/* FRONT PAGE: once there are enough posts, the intro fills the first screen like the hero of the other
+   sites and the posts start right under it (the script at the end of templates/base.html sets has-hero
+   and --hero-top, how far down the intro starts) */
+.has-hero main>.framed:first-child {
+    position: relative;
+    min-height: calc(100svh - var(--hero-top) - 1.5625rem);
+    margin-bottom: 1.5625rem;
+
+    /* a quiet line at the bottom of the box that says there is more under it (not read out); placed on
+       the bottom edge so the paragraphs above keep their normal spacing */
+    &::after {
+        content: "latest posts below" / "";
+        position: absolute;
+        bottom: clamp(1.1rem, 3vw, 1.75rem);
+        left: clamp(1.1rem, 3vw, 1.75rem);
+        color: var(--footnote-color);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+}
+
 /* POSTS */
-/* a post's title: big and heavy, in capitals, like the link names on the contact site */
+/* a post's title: heavy, in capitals, like the link names on the contact site, at about the size of
+   the theme's titles so a list of posts stays calm */
 .post-title {
     padding-bottom: 0;
     border-bottom: none;
-    font: 900 clamp(1.75rem, 5vw, 3rem) / 1 var(--font-display);
+    font: 900 clamp(1.35rem, 2.4vw, 1.75rem) / 1.1 var(--font-display);
     letter-spacing: -0.02em;
     text-transform: uppercase;
 
@@ -271,6 +296,86 @@ ul.post-meta {
 /* the project cards on the projects page (styled in content/projects/_index.md): square, like the cells */
 .proj-card {
     border-radius: 0;
+}
+
+/* MORE POSTS (templates/page.html): the older post on the left, the newer on the right, as two square
+   cells that share their line, under a small label with a line after it */
+.post-navigation {
+    margin-top: 3rem;
+}
+
+/* the label: small capitals, the line after it fills the rest of the row */
+.post-navigation-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    font: 700 0.75rem var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    /* the line after the label */
+    &::after {
+        content: "";
+        flex: 1;
+        height: var(--line-width);
+        background: var(--line-color);
+    }
+}
+
+/* the two cells side by side, one cell keeps its own side when the other is missing */
+.post-navigation-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding-bottom: 0;
+}
+
+/* one cell: which way it goes on top, the name of the post under it */
+.post-navigation-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem;
+    border: var(--line-width) solid var(--line-color);
+    text-decoration: none;
+
+    /* the older post always on the left, its text against the left edge */
+    &.is-older {
+        grid-column: 1;
+        text-align: start;
+        align-items: flex-start;
+    }
+
+    /* the newer post always on the right, its text against the right edge; the line between two
+       cells is drawn once */
+    &.is-newer {
+        grid-column: 2;
+        text-align: end;
+        align-items: flex-end;
+
+        &:not(:first-child) {
+            border-inline-start: none;
+        }
+    }
+
+    /* pointing at a cell: only the name gets a line under it */
+    &:is(:hover, :focus-visible) .post-navigation-name {
+        text-decoration: underline var(--line-width);
+        text-underline-offset: 0.15em;
+    }
+}
+
+/* "older" or "newer": small and quiet */
+.post-navigation-direction {
+    font-size: 0.75rem;
+    color: var(--footnote-color);
+}
+
+/* the name of the post: heavy, in capitals, like the post titles but smaller */
+.post-navigation-name {
+    font: 900 clamp(1rem, 1.8vw, 1.2rem) / 1.15 var(--font-display);
+    text-transform: uppercase;
 }
 
 /* CODE */
@@ -447,10 +552,11 @@ body.cursor-on-link .cursor-dot {
     margin: -0.4375rem 0 0 -0.4375rem;
 }
 
-/* mouse only: the real cursor hides once the custom one has appeared */
+/* mouse only: the real cursor hides once the custom one has appeared, also on the page edges left
+   and right of the body (that part belongs to the html element) */
 @media (hover: hover) and (pointer: fine) {
 
-    body.cursor-visible,
+    :root:has(body.cursor-visible),
     body.cursor-visible * {
         cursor: none !important;
     }
