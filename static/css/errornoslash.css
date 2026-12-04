@@ -49,20 +49,37 @@
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* switching between light and dark (theme-switcher.js): no element fades its own colours for those two
-   frames, the whole page changes at once */
+/* THEME SWITCH (theme-switcher.js): for the length of a switch nothing fades and nothing moves, so the page
+   is restyled once and the picture in the circle stays still while it grows, which phones need to keep up */
 .theme-switching,
 .theme-switching *,
 .theme-switching *::before,
 .theme-switching *::after {
     transition: none !important;
+    animation-play-state: paused !important;
 }
 
-/* the switch itself: no cross-fade, theme-switcher.js grows the new colours out of the button as a circle */
-::view-transition-old(root),
-::view-transition-new(root) {
+/* the old colours stay as they are under the circle */
+::view-transition-old(root) {
     animation: none;
+}
+
+/* the new colours grow out of the theme's button as a circle (theme-switcher.js sets where, how big and how
+   long). in css, so the circle is there from the very first frame */
+::view-transition-new(root) {
     mix-blend-mode: normal;
+    animation: theme-reveal var(--reveal-time, 0.6s) var(--ease-out) both;
+}
+
+/* from nothing at the button to the far corner of the screen */
+@keyframes theme-reveal {
+    from {
+        clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+    }
+
+    to {
+        clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+    }
 }
 
 /* PAGE */
@@ -122,18 +139,21 @@ main> header.content:not(.framed)> h1 {
     gap: 0.5rem;
     align-items: center;
 
-    /* a link: no line under it until you point at it (the theme button keeps its own look) */
+    /* a link: no line under it until you point at it (the theme button keeps its own look). the line is
+       drawn as a background, so it can grow in from the left */
     &>li:not(.theme-selector)>a {
+        padding-bottom: 0.2em;
+        background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 var(--line-width);
         font-size: 0.8125rem;
         font-weight: 700;
         text-transform: uppercase;
         text-decoration: none;
-        text-underline-offset: 0.3em;
+        transition: background-size 0.2s var(--ease-out);
     }
 
-    /* pointing at a link: only a thin line comes under it */
+    /* pointing at a link: a thin line grows in under it */
     &>li:not(.theme-selector)>a:is(:hover, :focus-visible) {
-        text-decoration: underline var(--line-width);
+        background-size: 100% var(--line-width);
     }
 
     /* the slash between two links (not before the theme picker) */
@@ -159,22 +179,37 @@ main> header.content:not(.framed)> h1 {
     }
 }
 
-/* the theme picker's list: a square box with a line and a hard grey shadow, no blur */
+/* the theme picker's list: a square box with a line and a hard grey shadow, holding one card per theme,
+   like the menu on phones */
 .main-menu-items .theme-selector .theme-dropdown {
     margin-top: 0.4rem;
-    border: var(--line-width) solid var(--accent-color);
+    padding: 0.5rem;
+    border: var(--line);
     background: var(--background-color);
     box-shadow: 0.25rem 0.25rem 0 var(--line-color);
 
-    /* its choices: square, they flip colours when pointed at */
-    & a {
-        border-radius: 0;
-        transition: none;
+    /* room between the cards */
+    & li+li {
+        margin-top: 0.5rem;
+    }
 
-        /* pointing at a choice: the colours flip */
-        &:hover {
-            background: var(--accent-color);
-            color: var(--background-color);
+    /* one theme: a square card with the site's thin line */
+    & a {
+        padding: 0.55rem 0.9rem;
+        border: var(--line);
+        border-radius: 0;
+        background: var(--surface);
+        color: var(--text-color);
+
+        /* the theme in use: its card has the text colour for a line instead of an arrow */
+        &.current {
+            border-color: var(--accent-color);
+            background: var(--surface);
+            color: var(--text-color);
+
+            &::before {
+                content: none;
+            }
         }
     }
 }
@@ -229,7 +264,7 @@ main> header.content:not(.framed)> h1 {
             text-align: center;
         }
 
-        /* its list opens in the box, under the pill, as two more cards */
+        /* its list opens in the box, under the pill: the theme cards straight in the box, no second box */
         .theme-dropdown {
             width: 100%;
             margin: 0.5rem 0 0;
@@ -237,14 +272,6 @@ main> header.content:not(.framed)> h1 {
             border: none;
             background: none;
             box-shadow: none;
-
-            /* one theme: a card like the links */
-            & a {
-                margin-top: 0.5rem;
-                padding: 0.6rem 0.9rem;
-                border: var(--line);
-                background: var(--surface);
-            }
         }
     }
 }
@@ -423,15 +450,6 @@ ul.post-meta {
     border: var(--line);
     background: var(--surface);
     text-decoration: none;
-    transition: transform 0.15s, box-shadow 0.15s;
-
-    /* pointing at a card: it lifts a little onto a hard grey shadow, like the theme list, and its line
-       takes the text colour */
-    &:is(:hover, :focus-visible) {
-        border-color: var(--accent-color);
-        transform: translate(-0.25rem, -0.25rem);
-        box-shadow: 0.25rem 0.25rem 0 var(--line-color);
-    }
 }
 
 /* "newer" or "older" and the date: small, quiet capitals on the first line */
@@ -604,6 +622,43 @@ blockquote {
     display: none;
 }
 
+/* BUTTONS IN MOTION: small and quick, so the buttons answer the pointer without moving the page around */
+/* the pills (theme, menu on phones, read more): their colours change softly, a press pushes them in a little */
+:is(.main-menu-items .theme-selector .theme-trigger, .main-menu-dropdown-button, .read-more) {
+    transition: background-color 0.15s, color 0.15s, transform 0.15s var(--ease-out);
+
+    /* pressed */
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+/* the cards (more posts, the themes, the menu on phones, the socials): their line takes the text colour,
+   a press puts them down */
+:is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .main-menu-items:popover-open>li:not(.theme-selector)>a, .footer .socials .social-link) {
+    transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out), border-color 0.15s, background-color 0.15s, color 0.15s;
+
+    /* pointing at a card or tabbing to it: the line takes the text colour */
+    &:is(:hover, :focus-visible) {
+        border-color: var(--accent-color);
+    }
+
+    /* pressed: flat again, pushed in a little */
+    &:active {
+        transform: scale(0.98);
+        box-shadow: none;
+    }
+}
+
+/* with a mouse, a card also lifts a little onto a hard grey shadow, like the theme list (not on touch
+   screens, where it would stay lifted after a tap) */
+@media (hover: hover) {
+    :is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .footer .socials .social-link):hover {
+        transform: translate(-0.1875rem, -0.1875rem);
+        box-shadow: 0.1875rem 0.1875rem 0 var(--line-color);
+    }
+}
+
 /* CURSOR (mouse only): one small square right on the pointer (cursor.js) */
 .cursor-dot {
     display: none;
@@ -652,7 +707,7 @@ body.cursor-on-link .cursor-dot {
     }
 }
 
-/* less motion: no blinking caret, the cursor changes size at once */
+/* less motion: no blinking caret, the cursor changes size at once, the buttons stay put */
 @media (prefers-reduced-motion: reduce) {
     .preloader .caret {
         animation: none;
@@ -662,12 +717,9 @@ body.cursor-on-link .cursor-dot {
         transition: none;
     }
 
-    /* the more posts cards show their line and shadow without moving */
-    .post-navigation-link {
+    /* the buttons change colour at once and never move */
+    :is(.main-menu-items .theme-selector .theme-trigger, .main-menu-dropdown-button, .read-more, .post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .main-menu-items:popover-open>li:not(.theme-selector)>a, .footer .socials .social-link, .main-menu-items>li>a) {
         transition: none;
-
-        &:is(:hover, :focus-visible) {
-            transform: none;
-        }
+        transform: none !important;
     }
 }
