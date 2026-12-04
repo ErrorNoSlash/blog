@@ -169,11 +169,66 @@ main> header.content:not(.framed)> h1 {
     font: 700 0.8125rem var(--font-mono);
 }
 
-/* the menu that opens on phones: the same square box as the theme list */
-.main-menu-items:popover-open {
-    border: var(--line-width) solid var(--accent-color);
-    background: var(--background-color);
-    box-shadow: 0.25rem 0.25rem 0 var(--line-color);
+/* phones: the menu opens under its button as a small box of cards, like the more posts cards under a post */
+@media (max-width: 684px) {
+    .main-menu-items:popover-open {
+        width: min(16rem, calc(100vw - 2rem));
+        gap: 0.5rem;
+        align-items: stretch;
+        padding: 0.75rem;
+        border: var(--line);
+        background: var(--background-color);
+        box-shadow: 0.25rem 0.25rem 0 var(--line-color);
+    }
+
+    /* no slashes in the column: every link is its own card */
+    .main-menu-items>li:not(.theme-selector)+li:not(.theme-selector)::before {
+        content: none;
+    }
+
+    /* one link: a card with the site's thin line, its line takes the text colour when tapped */
+    .main-menu-items>li:not(.theme-selector)>a {
+        display: block;
+        padding: 0.7rem 0.9rem;
+        border: var(--line);
+        background: var(--surface);
+        font-size: 0.875rem;
+
+        &:is(:active, :focus-visible) {
+            border-color: var(--accent-color);
+            text-decoration: none;
+        }
+    }
+
+    /* the theme picker under the links, over the whole width (on wide screens it sits at the far right) */
+    .main-menu-items .theme-selector {
+        width: 100%;
+        margin: 0.25rem 0 0;
+
+        /* its button: the pill, as wide as the cards */
+        .theme-trigger {
+            display: block;
+            text-align: center;
+        }
+
+        /* its list opens in the box, under the pill, as two more cards */
+        .theme-dropdown {
+            width: 100%;
+            margin: 0.5rem 0 0;
+            padding: 0;
+            border: none;
+            background: none;
+            box-shadow: none;
+
+            /* one theme: a card like the links */
+            & a {
+                margin-top: 0.5rem;
+                padding: 0.6rem 0.9rem;
+                border: var(--line);
+                background: var(--surface);
+            }
+        }
+    }
 }
 
 /* BOXES */

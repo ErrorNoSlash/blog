@@ -68,19 +68,22 @@ if (themeMenu) {
         setOpen(!dropdown.classList.contains("show"));
     });
 
-    /* pointing at the picker opens it, leaving it closes it after a moment (so it does not flicker) */
-    selector.addEventListener("mouseenter", function () {
+    /* with a mouse, pointing at the picker opens it and leaving it closes it after a moment (so it does not
+       flicker). a finger only taps: otherwise the tap would open it and close it again at once */
+    selector.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
         clearTimeout(closeTimer);
         setOpen(true);
     });
-    selector.addEventListener("mouseleave", function () {
+    selector.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;
         closeTimer = setTimeout(closePicker, 100);
     });
 
-    /* pointing at a theme previews it, clicking keeps it */
+    /* pointing at a theme previews it (mouse only), clicking keeps it */
     optionLinks.forEach(function (option) {
-        option.addEventListener("mouseenter", function () {
-            showTheme(option.dataset.theme);
+        option.addEventListener("pointerenter", function (e) {
+            if (e.pointerType === "mouse") showTheme(option.dataset.theme);
         });
         option.addEventListener("click", function (e) {
             e.preventDefault();
