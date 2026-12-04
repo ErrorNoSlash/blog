@@ -1,5 +1,5 @@
 {#- the footer of the other sites: the feed and the socials as a row of square cells, then one filled bar
-    with the copyright (styled in css/errornoslash.css) -#}
+    with the name and the chips (styled in css/errornoslash.css) -#}
 {%- if config.generate_feeds or config.extra.socials -%}
 <address class="socials">
     <ul>
@@ -27,9 +27,9 @@
 </address>
 {% endif -%}
 
-{#- the name and the year on the left, the links as small chips on the right: what it is built with,
-    and back to the top -#}
-<p class="copyright">
+{#- the footer bar: the name and the year on the left, small chips on the right (the same bar as on the other
+    sites): what it is built with, and back to the top (not on the 404 page, it never scrolls) -#}
+<div class="footer-pill">
     <span><b>{{ config.author }}</b> <small>&copy; <time>{{ now() | date(format="%Y") }}</time></small></span>
-    <span><a href="https://www.getzola.org" title="built with zola">zola</a> <a href="#">top</a></span>
-</p>
+    <span><a class="footer-chip" href="https://www.getzola.org" title="built with zola">zola</a> {% if current_path is defined %}<a class="footer-chip" href="#">top</a>{% endif %}</span>
+</div>
