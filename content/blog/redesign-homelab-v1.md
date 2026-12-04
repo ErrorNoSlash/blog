@@ -8,17 +8,15 @@ tags = [ "homelab", "nixos", "docker" ]
 +++
 ## Introduction
 
-My homelab started the way most do: one machine, one service, then another, and then another. Every new thing worked, but every new thing was also set up a little differently from the last one. [WRITE HERE: what your old setup looked like and the moment you decided it had to change.]
-
-So I started over. Not by buying new hardware, but by changing how everything is set up. The goal was simple: if the server died tomorrow, I want to be able to rebuild it from my repos without guessing.
+My homelab worked, but it had grown messy. Services were set up by hand, some settings only existed on the server itself, and I had no real monitoring: if something broke, I usually found out when I tried to use it. So I decided to redesign how I run it, with one goal in mind: everything should be defined in files, managed from the terminal, and easy to rebuild.
 
 ## Two repos, one source of truth
 
 The whole homelab now lives in two git repos.
 
-The first one is my **NixOS config**. The server runs NixOS, which means the entire system is described in a few files: users, packages, the firewall, SSH, Docker itself. If it isn't in the config, it isn't on the machine. Changing something means editing a file and rebuilding, and every change is a commit I can roll back.
+The first is my **NixOS config**. The server runs NixOS, so the entire system is described in a handful of files: users, packages, the firewall, SSH and Docker itself. If it isn't in the config, it isn't on the machine. Changing something means editing a file and rebuilding, and every change is a commit I can roll back.
 
-The second one holds my **Docker stacks**. Every service gets its own folder with its own compose file:
+The second holds my **Docker stacks**. Every service gets its own folder with its own compose file:
 
 ```
 Docker/
@@ -28,8 +26,7 @@ Docker/
     ├── nginx-proxy-manager/
     └── ...
 ```
-
-NixOS takes care of the machine, Docker takes care of the apps. That split keeps both sides small enough to understand.
+NixOS takes care of the machine, Docker takes care of the apps.
 
 ## Secrets that never show up on screen
 
@@ -65,7 +62,7 @@ Joining works through a whitelist. Friends fill in a form on the join site, I ge
 
 ## What broke
 
-Not everything went smoothly. The best example happened while I was writing this post: an edit to the Minecraft compose file broke its formatting, and the next restart refused to start. Because the stacks are in git, the fix was one command to put the broken edit aside and go back to the last version that worked. Five minutes instead of an evening.
+Not everything went smoothly. The best example happened while I was writing this post: an edit to the Minecraft compose file broke its formatting, and the next restart refused to start. Because the stacks are in git, the fix was one command to put the broken edit aside and go back to the last version that worked. Wich saved me a lot of time.
 
 Pinning versions turned out to be just as important. Every image and every mod is pinned to an exact version, so a restart never pulls in something new by surprise. Dependabot opens a pull request when an update is available, and I decide when it happens.
 
