@@ -7,12 +7,12 @@ sort_by = "date"
 # Projects
 
 Things I've built and keep online. Most of these live under the
-`errornoslash.be` domain. Hover a card to see what it is.
+`errornoslash.be` domain.
 
 <style>
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin:1.75rem 0 0.5rem;align-items:start;}
-.proj-card{display:block;border:1px solid color-mix(in srgb, var(--text-color) 22%, transparent);border-radius:6px;padding:1rem 1.15rem;text-decoration:none;color:var(--text-color);transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;}
-.proj-card:hover{border-color:var(--accent-color);transform:translateY(-2px);box-shadow:0 4px 14px color-mix(in srgb, var(--accent-color) 12%, transparent);}
+.proj-card{display:block;border:1px solid color-mix(in srgb, var(--text-color) 22%, transparent);border-radius:6px;padding:1rem 1.15rem;text-decoration:none;color:var(--text-color);transition:border-color .15s ease;}
+.proj-card:hover{border-color:var(--accent-color);}
 .proj-card .proj-name{color:var(--accent-color);font-weight:700;display:flex;align-items:baseline;gap:.45rem;}
 .proj-card .proj-name::before{content:"$";opacity:.55;font-weight:400;}
 .proj-card .proj-url{display:flex;gap:.4rem;align-items:baseline;margin-top:.7rem;font-size:.8em;line-height:1.4;color:var(--footnote-color);}
@@ -47,12 +47,12 @@ Things I've built and keep online. Most of these live under the
 </a>
 <a class="proj-card" href="https://contact.errornoslash.be">
 <span class="proj-name">Contact</span>
-<span class="proj-desc"><span>U can see my socials here.</span></span>
+<span class="proj-desc"><span>My socials and every way to reach me.</span></span>
 <span class="proj-url"><span class="proj-url-vp"><span class="proj-url-text">contact.errornoslash.be</span></span></span>
 </a>
 <a class="proj-card" href="https://docs.errornoslash.be/slashyos/">
 <span class="proj-name">SlashyOS</span>
-<span class="proj-desc"><span>My flake i use for my laptop and desktop.</span></span>
+<span class="proj-desc"><span>The NixOS flake I use on my laptop and desktop.</span></span>
 <span class="proj-url"><span class="proj-url-vp"><span class="proj-url-text">docs.errornoslash.be/slashyos/</span></span></span>
 </a>
 </div>

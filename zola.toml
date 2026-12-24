@@ -1,7 +1,7 @@
 base_url = "https://blog.errornoslash.be"
 
 title = "DS-blog"
-description = "Hello this is my blog. I made this to document the projects i make."
+description = "Hello this is my blog. I made this to document the projects I make."
 author = "Dias Stas"
 
 theme = "terminus"
@@ -29,7 +29,7 @@ theme = "monokai-classic"
 
 [extra]
 close_responsive_menu_on_resize = true
-favicon_emoji = "👨‍💻"
+favicon = "images/favicon.png"
 feed_icon = true
 layout = "center"
 show_default_author = false

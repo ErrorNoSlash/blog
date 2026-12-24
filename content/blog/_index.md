@@ -1,6 +1,6 @@
 +++
 title = "Blog"
-description = "Blog section of the Terminus demo website"
+description = "What I built, what broke and what I learned fixing it"
 sort_by = "date"
 paginate_by = 5
 insert_anchor_links = "right"

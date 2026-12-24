@@ -12,15 +12,15 @@ Every blog needs a first post, and the least original — but most honest — th
 
 ## The stack
 
-It's a [Zola]([https://www.getzola.org/](https://www.getzola.org/)) site. I choose Zola because its written in rust and is open source wanted something fast and open. It also gives me much more freedom then other blogging tools would give.
+It's a [Zola](https://www.getzola.org/) site. I choose Zola because its written in rust and is open source wanted something fast and open. It also gives me much more freedom then other blogging tools would give.
 
-On top of it sits the [Terminus]([https://github.com/klritunu/terminus](https://github.com/klritunu/terminus)) theme, which gives me the `dias@stas:~/blog $` terminal look for basically free. I swapped in my own custom palette and a custom stylesheet so i could customize and make it mine.
+On top of it sits the [Terminus](https://github.com/ebkalderon/terminus) theme, which gives me the `dias@stas:~/blog $` terminal look for basically free. I swapped in my own custom palette and a custom stylesheet so i could customize and make it mine.
 
 Deploy is a GitHub Actions workflow: push to `main`, it builds the site and publishes it to `blog.errornoslash.be`. No server to babysit — the output is just files.
 
 ## Editing without touching the terminal
 
-The part I actually wanted was to write posts *without* opening an editor and hand-writing TOML front-matter every time. That's where [Pages CMS]([https://pagescms.org/](https://pagescms.org/)) comes in. It reads a `.pages.yml` schema straight out of the repo, then gives me a proper form — title, slug, date, tags, a rich-text body — and commits the resulting Markdown back to GitHub for me. The post you're reading was written through that form.
+The part I actually wanted was to write posts *without* opening an editor and hand-writing TOML front-matter every time. That's where [Pages CMS](https://pagescms.org/) comes in. It reads a `.pages.yml` schema straight out of the repo, then gives me a proper form — title, slug, date, tags, a rich-text body — and commits the resulting Markdown back to GitHub for me. The post you're reading was written through that form.
 
 The nice bit is that the CMS is *just a view* onto the repo. If it ever disappears, my posts are still plain `.md` files sitting in `content/blog/`. No lock-in, no export dance.
 

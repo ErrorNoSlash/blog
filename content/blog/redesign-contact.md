@@ -1,5 +1,5 @@
 +++
-title = 'How i redesigned my contact site'
+title = 'How I redesigned my contact site'
 slug = 'redesign-contact'
 date = '2026-10-13'
 taxonomies.tags = [
