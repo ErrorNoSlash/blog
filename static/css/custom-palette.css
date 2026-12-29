@@ -1,0 +1,24 @@
+/* errornoslash dark: the same palette as hello.errornoslash.be and contact.errornoslash.be */
+:root {
+    --background-color: #040507;
+    --text-color: #ececec;
+    --accent-color: #ececec;
+    --footnote-color: rgba(236, 236, 236, 0.6);
+    /* the extra colours the site styles use (errornoslash.css) */
+    --surface: #1c1c1c;
+    --line-color: #8a8a8a;
+    --cover: #2a2a2a;
+    color-scheme: dark;
+}
+
+/* errornoslash light: the light theme of the other sites */
+:root[data-theme="errorno-light"] {
+    --background-color: #e4e4e4;
+    --text-color: #1a1a1a;
+    --accent-color: #1a1a1a;
+    --footnote-color: rgba(26, 26, 26, 0.6);
+    --surface: #f6f6f6;
+    --line-color: #6f6f6f;
+    --cover: #b9b9b9;
+    color-scheme: light;
+}

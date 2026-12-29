@@ -26,13 +26,8 @@ if (document.documentElement.hasAttribute("data-cover")) {
     if (list.contains("is-loading") || list.contains("is-arriving")) list.add("is-covered");
 }
 
-document.documentElement.classList.add("can-theme");
 try {
-    if (localStorage.getItem("theme") === "light") {
-        document.documentElement.dataset.theme = "light";
-        const bar = document.querySelector('meta[name="theme-color"]');
-        if (bar) bar.content = "#fafafa";
-    }
+    if (localStorage.getItem("theme") === "errorno-light") document.documentElement.dataset.theme = "errorno-light";
 } catch (error) { }
 
 // the squares of the ds logo in the page transition, smaller towards the bottom
@@ -53,7 +48,7 @@ function logoSquares(columns, rows) {
 // the css shows the logo until pageTransition.js takes over
 if (document.documentElement.classList.contains("is-arriving")) {
     const columns = Math.ceil(window.innerWidth / 16), rows = Math.ceil(window.innerHeight / 16);
-    const color = document.documentElement.dataset.theme === "light" ? "%230c0d0f" : "%23ececec";
+    const color = document.documentElement.dataset.theme === "errorno-light" ? "%231a1a1a" : "%23ececec";
     const path = logoSquares(columns, rows).map(function (square) {
         const gap = (1 - square.side) / 2;
         return `M${(square.column + gap).toFixed(3)} ${(square.row + gap).toFixed(3)}h${square.side.toFixed(3)}v${square.side.toFixed(3)}h-${square.side.toFixed(3)}z`;

@@ -105,6 +105,7 @@ function showPage() {
 function goToPage(url) {
     if (isLeaving) return;
     isLeaving = true;
+    document.querySelectorAll(".main-menu-items:popover-open").forEach(function (menu) { menu.hidePopover(); });
     try {
         sessionStorage.setItem(storageKey, "true");
     } catch (error) { }

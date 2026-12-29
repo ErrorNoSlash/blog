@@ -17,7 +17,7 @@
     {#- fonts -#}
     <link rel="preload" href="{{ get_url(path="fonts/archivo.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="preload" href="{{ get_url(path="fonts/sometype-mono-400.woff2") }}" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="stylesheet" href="{{ get_url(path="css/blog.css", cachebust=true) }}">
+    <link rel="stylesheet" href="{{ get_url(path="css/style.css", cachebust=true) }}">
     {%- for stylesheet in config.extra.stylesheets | default(value=[]) | concat(with=section.extra.stylesheets | default(value=[])) | concat(with=page.extra.stylesheets | default(value=[])) %}
     <link rel="stylesheet" href="{{ get_url(path=stylesheet, cachebust=true) }}">
     {%- endfor -%}
@@ -33,12 +33,22 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ config.extra.favicon_emoji }}</text></svg>">
     {%- endif %}
 
-    {#- scripts -#}
-    {% set scripts = ["helpers", "pageTransition", "preloader", "signature", "blocks", "navOnScroll", "wakeProgress", "scroll", "arrowReveal", "radialReveal", "directionHover", "footerLinks", "cursor", "popup", "card", "theme"] -%}
-    {%- for script in scripts %}
+    {%- for script in ["helpers", "pageTransition", "preloader", "cursor"] %}
     <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
     {%- endfor %}
-    {%- block scripts %}{% endblock %}
+    {%- if config.extra.close_responsive_menu_on_resize %}
+    <script src="{{ get_url(path="js/auto-close-popover-on-resize.js", cachebust=true) }}" defer></script>
+    {%- endif %}
+    {%- if config_macros::get(setting="copy_button", default_global_value=false) == "true" %}
+    <script src="{{ get_url(path="js/copy-code-to-clipboard.js", cachebust=true) }}" defer></script>
+    {%- endif %}
+    {%- if config.extra.color_scheme_switcher %}
+    <script src="{{ get_url(path="js/theme-switcher.js", cachebust=true) }}" defer></script>
+    {%- endif %}
+    {#- after the theme picker, it adds its own buttons -#}
+    {%- for script in ["textRoll", "directionFill", "copy", "mailHint"] %}
+    <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
+    {%- endfor %}
     {%- if config_macros::get(setting="katex", default_global_value=false) == "true" %}
     <link rel="stylesheet" href="{{ get_url(path="css/katex.min.css", cachebust=true) }}">
     <script src="{{ get_url(path="js/katex.min.js", cachebust=true) }}" defer></script>
@@ -73,10 +83,11 @@
     <meta name="robots" content="index, follow">
     {%- endblock %}
     <meta name="theme-color" content="#040507">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
 
     {# Social media meta tags -#}
-    {#- (one block once tera 2 is out) -#}
+    {#- FIXME: Refactor all of these to blocks/set-blocks when Tera V2 is available. -#}
+    {#- See this GitHub comment: https://github.com/Keats/tera/issues/637#issuecomment-2974769236 -#}
     {%- if current_path and current_path == "/" -%}
     {%- set page_title = config.title -%}
     <meta property="og:title" content="{{ page_title }}">
@@ -161,7 +172,8 @@
     <meta name="fediverse:creator" content="{{ config.extra.fediverse_creator }}">
     {%- endif -%}
 
-    {#- link preview for pages without their own picture -#}
+    {#- Site-wide share preview: applies to the home page, every post and every
+       listing, unless a page/section sets its own extra.social_media_image above. -#}
     {%- set has_custom = (page.extra.social_media_image.path is defined) or (section.extra.social_media_image.path is defined) -%}
     {%- if not has_custom %}
     <meta property="og:image" content="{{ get_url(path='images/blog-cover.png') | safe }}">
@@ -176,18 +188,7 @@
     {%- endblock %}
 </head>
 
-<body>
-
-    {#- icons (Phosphor, MIT; the feed is Font Awesome Free) #}
-    <svg class="icon-sprite" hidden>
-        <symbol id="icon-rss" viewBox="0 0 448 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M0 64c0-17.7 14.3-32 32-32 229.8 0 416 186.2 416 416 0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96 14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM32 160c159.1 0 288 128.9 288 288 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol>
-        <symbol id="icon-github" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
-        <symbol id="icon-gitlab" viewBox="0 0 256 256"><path d="M230.15,117.1,210.25,41a11.94,11.94,0,0,0-22.79-1.11L169.78,88H86.22L68.54,39.87A11.94,11.94,0,0,0,45.75,41L25.85,117.1a57.19,57.19,0,0,0,22,61l73.27,51.76a11.91,11.91,0,0,0,13.74,0l73.27-51.76A57.19,57.19,0,0,0,230.15,117.1ZM58,57.5,73.13,98.76A8,8,0,0,0,80.64,104h94.72a8,8,0,0,0,7.51-5.24L198,57.5l13.07,50L128,166.21,44.9,107.5ZM40.68,124.11,114.13,176,93.41,190.65,57.09,165A41.06,41.06,0,0,1,40.68,124.11Zm87.32,91-20.73-14.65L128,185.8l20.73,14.64ZM198.91,165l-36.32,25.66L141.87,176l73.45-51.9A41.06,41.06,0,0,1,198.91,165Z"/></symbol>
-        <symbol id="icon-mastodon" viewBox="0 0 256 256"><path d="M184,32H72A40,40,0,0,0,32,72V192a40,40,0,0,0,40,40h88a8,8,0,0,0,0-16H72a24,24,0,0,1-24-24v-8H184a40,40,0,0,0,40-40V72A40,40,0,0,0,184,32Zm24,112a24,24,0,0,1-24,24H48V72A24,24,0,0,1,72,48H184a24,24,0,0,1,24,24Zm-24-40v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a32,32,0,0,1,56-21.13A32,32,0,0,1,184,104Z"/></symbol>
-        <symbol id="icon-email" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
-        <symbol id="icon-arrow" viewBox="0 0 16 16"><path d="M3 2h11v11h-3V7.1L4.1 14 2 11.9 8.9 5H3z"/></symbol>
-    </svg>
-
+<body class="layout-{{ config.extra.layout }}" data-theme="{{ config.extra.color_scheme | default(value = "terminus") }}">
     {#- the count of the preloader #}
     <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
 
@@ -197,14 +198,54 @@
     {#- custom cursor, mouse only #}
     <div class="cursor" data-cursor aria-hidden="true"></div>
 
-    <div class="sheet">
-        {% include "partials/nav.html" %}
-        <main id="main">
-            {% block main %}{% endblock %}
-        </main>
+    <header class="header">
+        {% filter indent -%}{%- filter indent -%}
+        {%- block header -%}
+        {% include "partials/header.html" %}
+        {%- endblock -%}
+        {%- endfilter -%}{%- endfilter %}
+    </header>
+    <main id="main">
+        <noscript>
+            <section class="framed notice">
+                <p class="notice-log">$ js --status<br><b>error: javascript is disabled in this browser</b></p>
+                <p>You can still read everything here. Only the theme picker and the animations need JavaScript.</p>
+            </section>
+        </noscript>
+        {% block main %}{% endblock %}
+    </main>
+    {%- if current_path is defined and current_path == "/" %}
+    {#- front page: the intro fills the first screen, like the hero of the other sites, once the posts and the
+        footer under it are at least a screen tall (before that there is nothing to scroll to). it runs here,
+        before the page is first drawn, so nothing jumps (css/errornoslash.css, FRONT PAGE) -#}
+    <script>
+        (function () {
+            const intro = document.querySelector("main > .framed:first-child");
+            if (!intro) return;
+
+            // measures without the hero, then turns it on if what comes under the intro fills a screen
+            function fitHero() {
+                document.body.classList.remove("has-hero");
+                const introTop = intro.getBoundingClientRect().top + window.scrollY;
+                const belowIntro = document.documentElement.scrollHeight - (introTop + intro.offsetHeight);
+                document.body.style.setProperty("--hero-top", introTop + "px");
+                document.body.classList.toggle("has-hero", belowIntro >= window.innerHeight);
+            }
+
+            fitHero();
+            window.addEventListener("resize", fitHero);
+            // the fonts can change the height of the posts once they are in
+            if (document.fonts) document.fonts.ready.then(fitHero);
+        })();
+    </script>
+    {%- endif %}
+    <footer class="footer">
+        {% filter indent -%}{%- filter indent -%}
+        {%- block footer -%}
         {% include "partials/footer.html" %}
-    </div>
-    {% include "partials/menu.html" %}
+        {%- endblock -%}
+        {%- endfilter -%}{%- endfilter %}
+    </footer>
 </body>
 
 </html>

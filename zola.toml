@@ -28,8 +28,15 @@ extra_themes = ["syntaxes/monokai-classic.json"]
 theme = "monokai-classic"
 
 [extra]
+close_responsive_menu_on_resize = true
 favicon = "images/favicon.png"
-stylesheets = []
+feed_icon = true
+layout = "center"
+show_default_author = false
+
+color_scheme = "errorno-dark"
+color_scheme_switcher = true
+stylesheets = ["css/custom-palette.css", "css/errornoslash.css"]
 
 main_menu = [
     { name = "blog", url = "blog", trailing_slash = true },
