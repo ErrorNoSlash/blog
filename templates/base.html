@@ -3,7 +3,7 @@
 {%- import "macros/post.html" as post_macros -%}
 
 <!doctype html>
-<html lang="{{ lang }}" data-cover>
+<html lang="{{ lang }}">
 
 <head>
     <meta charset="utf-8">
@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ config.extra.favicon_emoji }}</text></svg>">
     {%- endif %}
 
-    {%- for script in ["helpers", "pageTransition", "preloader", "cursor"] %}
+    {%- for script in ["helpers", "preloader", "cursor"] %}
     <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
     {%- endfor %}
     {%- if config.extra.close_responsive_menu_on_resize %}
@@ -192,8 +192,8 @@
     {#- the count of the preloader #}
     <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
 
-    {#- the cover between two pages #}
-    <canvas class="page-transition" id="page-transition" aria-hidden="true"></canvas>
+    {#- the tiles of the preloader #}
+    <canvas class="cover" id="cover" aria-hidden="true"></canvas>
 
     {#- custom cursor, mouse only #}
     <div class="cursor" data-cursor aria-hidden="true"></div>

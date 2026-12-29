@@ -750,8 +750,8 @@ blockquote {
     }
 }
 
-/* PAGE TRANSITION: covers the page until the script takes over */
-.page-transition {
+/* PRELOADER: covers the page until the script takes over */
+.cover {
     position: fixed;
     inset: 0;
     z-index: 1110;
@@ -760,23 +760,14 @@ blockquote {
     visibility: hidden;
 }
 
-.page-transition.is-covering {
+.cover.is-covering {
     visibility: visible;
 }
 
-.is-arriving .page-transition,
-.is-loading .page-transition {
+.is-loading .cover {
     visibility: visible;
-    background: var(--cover);
-    animation: uncover 0s 6s forwards;
-}
-
-.is-arriving .page-transition {
-    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
-}
-
-.is-loading .page-transition {
     background: var(--background);
+    animation: uncover 0s 6s forwards;
 }
 
 @keyframes uncover {

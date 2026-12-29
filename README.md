@@ -79,14 +79,14 @@ zola build                 # output in public/
 
 <br>
 
-The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Sometype Mono for text and code, Archivo for titles, square cells with thin lines like the contact page, only a few round things (the theme button, read more and the footer bar), the same tile preloader (first visit in a browser only), pixel page transition, rolling text on links and pills, squares that fill from the side the mouse comes in and, on desktop, the same round cursor. All of it sits on top of Terminus, which stays untouched:
+The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Sometype Mono for text and code, Archivo for titles, square cells with thin lines like the contact page, only a few round things (the theme button, read more and the footer bar), the same tile preloader (first visit in a browser only), rolling text on links and pills, squares that fill from the side the mouse comes in and, on desktop, the same round cursor. All of it sits on top of Terminus, which stays untouched:
 
 | File | What it does |
 |---|---|
 | `static/css/custom-palette.css` | the colours of the two schemes |
-| `static/css/errornoslash.css` | fonts, header, boxes, posts, code, footer, notices, page transition, preloader and cursor |
+| `static/css/errornoslash.css` | fonts, header, boxes, posts, code, footer, notices, preloader and cursor |
 | `static/fonts/` | Archivo and Sometype Mono (SIL Open Font License, see the `-OFL.txt` files) |
-| `static/js/firstPaint.js`, `pageTransition.js`, `preloader.js`, `cursor.js`, `helpers.js` | shared with the portfolio: the saved theme, the page transition, the preloader and the cursor |
+| `static/js/firstPaint.js`, `preloader.js`, `cursor.js`, `helpers.js` | shared with the portfolio: the saved theme, the preloader and the cursor |
 | `static/js/textRoll.js`, `static/js/directionFill.js` | the hover effects: rolling words, squares that fill |
 | `static/js/mailHint.js`, `static/js/copy.js` | offers the mail page when no mail app opens, and its copy button |
 | `templates/404.html`, `templates/mail.html` | page not found and no mail app |
