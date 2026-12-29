@@ -1,0 +1,11 @@
+{%- if paginator and paginator.number_pagers > 1 %}
+<nav class="pager" aria-label="Pages">
+    <span>page {{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+    {%- if paginator.previous %}
+    <a class="button" rel="prev" href="{{ paginator.previous | safe }}">newer posts</a>
+    {%- endif %}
+    {%- if paginator.next %}
+    <a class="button is-filled" rel="next" href="{{ paginator.next | safe }}">older posts</a>
+    {%- endif %}
+</nav>
+{%- endif %}

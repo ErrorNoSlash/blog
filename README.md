@@ -41,7 +41,7 @@
 
 - [Zola](https://www.getzola.org) (0.22+) — static site generator, one binary, no runtime
 - [Terminus](https://github.com/ebkalderon/terminus) theme, pulled in as a git submodule at `themes/terminus`
-- A custom color scheme layered on top (see [Theming](#theming))
+- My own templates and stylesheet on top (see [Theming](#theming))
 - Nix devshell for a reproducible environment
 
 </details>
@@ -79,27 +79,29 @@ zola build                 # output in public/
 
 <br>
 
-The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Space Mono for text and code, Outfit for titles, square cells with thin lines like the contact page, only a few round things (the theme button, read more and the footer bar), the same preloader (first visit in a browser only) and, on desktop, a small square cursor. All of it sits on top of Terminus, which stays untouched:
+The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Archivo and Sometype Mono, a thin frame around the site, square blocks, the tile preloader, the pixel page transition, the same cursor and button hovers. Terminus is still the base theme, but every page has its own template here, and the site only loads its own stylesheet.
 
 | File | What it does |
 |---|---|
-| `static/css/custom-palette.css` | the colours of the two schemes |
-| `static/css/errornoslash.css` | fonts, header, boxes, posts, code, footer, preloader and cursor |
-| `static/fonts/` | Outfit and Space Mono (SIL Open Font License, see the `-OFL.txt` files) |
-| `static/js/preloader.js`, `static/js/cursor.js` | the preloader (a copy of the portfolio's) and the small square cursor |
-| `templates/base.html` | the theme's base template plus the fonts, the preloader and the cursor |
-| `templates/partials/footer.html` | the footer: the socials as square cells and the copyright bar (shadows the theme's) |
-| `templates/page.html` | the theme's post page with a cleaner "more posts" (one card per post: newer, older, with the date) |
-| `templates/macros/post.html` | the theme's post macros, "read more" without the arrow |
+| `static/css/blog.css` | everything you see: colours, nav, lists, posts, code, footer |
+| `static/fonts/` | Archivo and Sometype Mono (SIL Open Font License, see the `-OFL.txt` files) |
+| `static/js/` | the scripts shared with the portfolio, and `codeCopy.js` for the copy buttons |
+| `templates/base.html` | the head, the icons and the frame |
+| `templates/index.html` | the front page: pixel title, intro, led ticker and the latest posts |
+| `templates/section.html`, `archive.html`, `projects.html`, `taxonomy_*.html` | the list pages |
+| `templates/page.html` | a post, with its details and contents next to it |
+| `templates/partials/`, `templates/macros/post.html` | nav, phone menu, footer, page numbers and a post in a list |
 
-| Scheme | Background | Text | Accent |
+Dark is the default. The toggle in the nav switches to light and is remembered in localStorage.
+
+| Theme | Background | Second tone | Text |
 |---|---|---|---|
-| `errorno-dark` (default) | `#040507` | `#ececec` | `#ececec` |
-| `errorno-light` | `#e4e4e4` | `#1a1a1a` | `#1a1a1a` |
+| dark (default) | `#040507` | `#1c1c1c` | `#ececec` |
+| light | `#fafafa` | `#d6d6d6` | `#0c0d0f` |
 
-The nav has a scheme picker (persisted in localStorage). Its scheme list is defined in `static/js/theme-switcher.js`, which **shadows the theme's copy** — Zola prefers same-path site files over theme files. If the submodule is updated (`git submodule update --remote themes/terminus`), diff the shadowed files (`static/js/theme-switcher.js` and everything in `templates/`) against upstream in case they changed.
+To adjust colours, edit the variables at the top of `static/css/blog.css`. The word on the front page and the text of the led ticker are `word` and `ticker` in `content/_index.md`, the projects are a list in `content/projects/_index.md`.
 
-To adjust colors, edit the variables in `static/css/custom-palette.css`; scheme names there must match the keys in `theme-switcher.js` and `color_scheme` in `zola.toml`.
+The effects are plain JavaScript versions of components by Originkit. The letters of the signature are from Mrs Saint Delafield (Sudtipos, SIL OFL 1.1), based on Signature from Componentry by Harsh Jadhav (MIT). Icons are from Phosphor (MIT) and Font Awesome Free (the feed, CC BY 4.0).
 
 </details>
 
@@ -133,8 +135,10 @@ Tags and categories are configured in `zola.toml` (`taxonomies`); a tag page is 
 ```
 ├── content/          # posts and pages (blog/, archive/, projects/)
 ├── static/
-│   ├── css/custom-palette.css   # the two color schemes
-│   └── js/theme-switcher.js     # shadowed switcher (two schemes only)
+│   ├── css/blog.css  # the stylesheet
+│   ├── fonts/        # Archivo and Sometype Mono
+│   └── js/           # the scripts
+├── templates/        # the pages, on top of the theme
 ├── syntaxes/         # monokai-classic syntax highlighting theme
 ├── themes/terminus/  # theme (git submodule — do not edit in place)
 ├── assets/           # this README's SVGs and build.py, its fonts in src/ (not published by Zola)

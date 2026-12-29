@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{%- block title -%}
+Page not found | {{ config.title }}
+{%- endblock -%}
+
+{%- block robots -%}
+<meta name="robots" content="noindex, follow">
+{%- endblock -%}
+
+{%- block scripts %}
+    <script src="{{ get_url(path="js/driftTitle.js", cachebust=true) }}" defer></script>
+{%- endblock -%}
+
+{%- block main %}
+<section class="screen hero" data-command="cd ./this-page">
+    <div class="row title">
+        <p class="title-label"><span>&#10035; PAGE NOT FOUND</span><span>&#10035;</span></p>
+        <h1 class="title-art" data-word="ERROR 404"><span class="sr-only">Error 404</span></h1>
+        <canvas id="title-canvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="row intro">
+        <p>This page does not exist. Maybe a typo in the address, or it moved.</p>
+        <p class="actions"><a class="button is-filled" href="{{ get_url(path="/") }}">back home</a><a class="button" href="{{ get_url(path="archive", trailing_slash=true) }}">all posts</a></p>
+    </div>
+</section>
+{%- endblock -%}
