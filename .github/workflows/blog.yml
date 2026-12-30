@@ -1,33 +1,50 @@
+# Builds the blog with Zola and publishes it to GitHub Pages.
+# Actions are pinned to full commit SHAs (tag in the comment); Dependabot keeps them current.
 name: Blog
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# nothing by default; the job below asks only for what it needs
+permissions: {}
+
+# one deploy at a time, and never cancel one halfway
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read      # read the repo
+      pages: write        # publish to Pages
+      id-token: write     # prove to Pages that this run is from this repo
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/configure-pages@v6
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           submodules: true
+      # one exact Zola, checked against its fingerprint before it runs
       - name: Install Zola
+        env:
+          VERSION: v0.22.1
+          SHA256: 0ca09aa40376aaa9ddfb512ff9ad963262ef95edb0d0f2d5ec6961b6f5cf22ef
         run: |
-          curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz \
-            | tar xz -C /usr/local/bin
+          curl -fsSL -o zola.tar.gz "https://github.com/getzola/zola/releases/download/$VERSION/zola-$VERSION-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$SHA256  zola.tar.gz" | sha256sum --check --strict
+          sudo tar xzf zola.tar.gz -C /usr/local/bin zola
+          rm zola.tar.gz
       - run: zola build
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: public
-      - uses: actions/deploy-pages@v5
-        id: deployment
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

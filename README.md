@@ -177,3 +177,7 @@ Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https
   <a href="https://gitlab.com/ErrorN0Slash"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-gitlab-dark.svg"><img src="assets/footer-gitlab-light.svg" alt="gitlab" height="44"></picture></a>
   <a href="https://mastodon.social/@slashy" rel="me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-mastodon-dark.svg"><img src="assets/footer-mastodon-light.svg" alt="mastodon" height="44"></picture></a>
 </p>
+
+## Security
+
+Every page only loads files of this site and only runs its own scripts (the policy in `templates/base.html`). So no `<script>` in a post: put it in `static/js/` and link it, like `projectUrls.js`. The build downloads one exact Zola and checks its fingerprint (`.github/workflows/blog.yml`).

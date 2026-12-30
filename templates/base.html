@@ -8,7 +8,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% include "partials/content_security_policy.html" %}
+    {#- only loads things from this site; not while writing (zola serve reloads the page itself) -#}
+    {%- if config.mode != "serve" %}
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self' mailto:; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    {%- endif %}
     <title>{%- block title -%}{{ config.title }}{%- endblock -%}</title>
 
     {#- runs before the page is drawn -#}
@@ -228,26 +232,7 @@
     </main>
     {%- if current_path is defined and current_path == "/" %}
     {#- the intro fills the first screen once there are enough posts, before the page is drawn -#}
-    <script>
-        (function () {
-            const intro = document.querySelector("main > .framed:first-child");
-            if (!intro) return;
-
-            // measures without the hero, then turns it on if what comes under the intro fills a screen
-            function fitHero() {
-                document.body.classList.remove("has-hero");
-                const introTop = intro.getBoundingClientRect().top + window.scrollY;
-                const belowIntro = document.documentElement.scrollHeight - (introTop + intro.offsetHeight);
-                document.body.style.setProperty("--hero-top", introTop + "px");
-                document.body.classList.toggle("has-hero", belowIntro >= window.innerHeight);
-            }
-
-            fitHero();
-            window.addEventListener("resize", fitHero);
-            // the fonts can change the height of the posts once they are in
-            if (document.fonts) document.fonts.ready.then(fitHero);
-        })();
-    </script>
+    <script src="{{ get_url(path="js/fitHero.js", cachebust=true) }}"></script>
     {%- endif %}
     <footer class="footer">
         {% filter indent -%}{%- filter indent -%}

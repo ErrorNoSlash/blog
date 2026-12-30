@@ -55,24 +55,4 @@ Things I've built and keep online. Most of these live under the
 <span class="proj-url"><span class="proj-url-vp"><span class="proj-url-text">docs.errornoslash.be/slashyos/</span></span></span>
 </a>
 </div>
-<script>
-(function(){
-  function setup(){
-    document.querySelectorAll('.proj-url').forEach(function(u){
-      var vp=u.querySelector('.proj-url-vp'), t=u.querySelector('.proj-url-text');
-      if(!vp||!t) return;
-      var ov=t.scrollWidth - vp.clientWidth;
-      if(ov>1){
-        t.style.setProperty('--shift', (-ov)+'px');
-        t.style.setProperty('--dur', Math.max(4, ov/22).toFixed(1)+'s');
-        t.classList.add('marquee');
-      } else {
-        t.classList.remove('marquee');
-        t.style.removeProperty('--shift');
-      }
-    });
-  }
-  if(document.readyState!=='loading'){setup();} else {document.addEventListener('DOMContentLoaded', setup);}
-  window.addEventListener('resize', setup);
-})();
-</script>
+<script src="/js/projectUrls.js"></script>
