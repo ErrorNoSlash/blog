@@ -107,6 +107,12 @@ main> header.content:not(.framed)> h1 {
 }
 
 /* HEADER */
+/* full height that stays the same when the address bar of a phone hides */
+.container:is(.layout-left, .layout-center, .layout-full-width) {
+    min-height: 100svh;
+    border: 0;
+}
+
 /* the logo: a filled block, like ds/ on the other sites */
 .logo {
     padding: 0.35rem 0.75rem 0.4rem;
@@ -114,12 +120,9 @@ main> header.content:not(.framed)> h1 {
     letter-spacing: -0.01em;
 }
 
-/* one thin line instead of the stripes of the theme */
+/* no stripes after the logo */
 .header-logo-container::after {
-    height: var(--line-width);
-    align-self: center;
-    margin-inline-start: 1rem;
-    background: var(--line-color);
+    background: none;
 }
 
 /* the menu: small capitals with a slash between them */
@@ -325,9 +328,9 @@ main> header.content:not(.framed)> h1 {
     }
 }
 
-/* the line between posts in a list: the site's line colour */
+/* posts in a list: space between them, no line */
 .post:not(:last-of-type) {
-    border-bottom: var(--line);
+    border-bottom: 0;
 }
 
 /* date and reading time: small and quiet */
