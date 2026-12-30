@@ -198,6 +198,18 @@
     {#- custom cursor, mouse only #}
     <div class="cursor" data-cursor aria-hidden="true"></div>
 
+    {#- a phone held sideways: asks to turn it upright (css only) #}
+    <div class="rotate-notice">
+        <div class="rotate-notice-frame">
+            <div class="rotate-notice-icon" aria-hidden="true"><span></span></div>
+            <div class="rotate-notice-text">
+                <p class="rotate-notice-prompt">dias@blog:~$ rotate</p>
+                <p class="rotate-notice-title">turn your phone upright</p>
+                <p class="rotate-notice-hint">[ this site is made for portrait ]</p>
+            </div>
+        </div>
+    </div>
+
     <header class="header">
         {% filter indent -%}{%- filter indent -%}
         {%- block header -%}
