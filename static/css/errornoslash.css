@@ -250,6 +250,31 @@ html:not([data-theme="errorno-light"]) .theme-mark {
     }
 }
 
+/* the frame that grows out of a button into its menu (menuMorph.js) */
+.menu-frame {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 9999;
+    display: block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: var(--line-width) solid var(--accent-color);
+    background: color-mix(in srgb, var(--background-color) var(--cover, 0%), transparent);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* shrinking back into its button: still shown until it is there */
+.main-menu-items .theme-selector .theme-dropdown.is-growing {
+    display: block;
+    transform: none;
+    animation: none;
+    transition: none;
+    opacity: 1;
+    visibility: visible;
+}
+
 /* the menu button on phones: a pill like the theme button */
 .main-menu-dropdown-button {
     border: var(--line-width) solid var(--accent-color);

@@ -37,7 +37,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ config.extra.favicon_emoji }}</text></svg>">
     {%- endif %}
 
-    {%- for script in ["helpers", "preloader", "cursor"] %}
+    {%- for script in ["helpers", "smoothScroll", "preloader", "cursor"] %}
     <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
     {%- endfor %}
     {%- if config.extra.close_responsive_menu_on_resize %}
@@ -51,7 +51,7 @@
     <script src="{{ get_url(path="js/theme-switcher.js", cachebust=true) }}" defer></script>
     {%- endif %}
     {#- after the theme picker, it adds its own buttons -#}
-    {%- for script in ["textRoll", "hoverFill", "copy", "mailHint"] %}
+    {%- for script in ["textRoll", "hoverFill", "copy", "mailHint", "menuMorph"] %}
     <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
     {%- endfor %}
     {%- if config_macros::get(setting="katex", default_global_value=false) == "true" %}
