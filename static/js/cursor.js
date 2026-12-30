@@ -4,6 +4,7 @@ const cursorFollow = 0.42;
 const cursorGrowth = 0.2;
 const cursorDotSize = 0.2;
 const cursorLinkSize = 0.76;
+const cursorArrowSize = 1.1;
 const cursorPressSize = 0.8;
 
 let pointerX = 0, pointerY = 0, cursorX = 0, cursorY = 0;
@@ -31,17 +32,21 @@ onMouse(window, "pointermove", function (e) {
     cursorLoop.wake();
 });
 
-// a dot, or a circle over links
+// a dot, a circle over links, or an arrow over an opened project
 function aimCursor(target) {
     if (!target.closest) return;
-    const isLink = target.closest("a, button, [role='slider']");
-    wantedSize = isLink ? cursorLinkSize : cursorDotSize;
+    const isLink = target.closest("a, button, [role='slider']") && !target.closest(".social, .status-picker");
+    const isOpened = Boolean(target.closest(".magnet-bar.is-open"));
+    wantedSize = isOpened ? cursorArrowSize : isLink ? cursorLinkSize : cursorDotSize;
+    document.body.classList.toggle("cursor-on-project", isOpened);
     document.body.classList.toggle("cursor-on-field", Boolean(target.closest("input, textarea")));
     cursorLoop.wake();
 }
 
 // also fires when the page scrolls under a still mouse
 onMouse(document, "pointerover", function (e) { aimCursor(e.target); });
+
+document.addEventListener("click", function (e) { setTimeout(aimCursor, 0, e.target); }, true);
 
 onMouse(window, "pointerdown", function () {
     isPressed = true;
@@ -58,13 +63,13 @@ document.addEventListener("mouseout", function (e) {
     if (!e.relatedTarget) document.body.classList.add("cursor-away");
 });
 
-// the phone menu opens above everything, so the cursor has to go up there too
+// a popover opens above everything, so the cursor has to go up there too
 function liftCursor() {
     if (cursor.matches(":popover-open")) cursor.hidePopover();
     cursor.showPopover();
 }
 
-if (cursor.showPopover) {
+if (cursor.showPopover && document.querySelector("[popover]")) {
     cursor.popover = "manual";
     liftCursor();
     document.addEventListener("toggle", function (e) {

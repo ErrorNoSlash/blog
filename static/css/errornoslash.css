@@ -378,6 +378,11 @@ html:not([data-theme="errorno-light"]) .theme-mark {
     border-bottom: 0;
 }
 
+/* a heading in a post stands closer to its own text */
+.post.content > :is(h2, h3) {
+    margin-top: 2.75rem;
+}
+
 /* date and reading time: small and quiet */
 ul.post-meta {
     font-size: 0.8125rem;

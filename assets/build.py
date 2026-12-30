@@ -77,7 +77,7 @@ SITE = dict(
             label="zola.toml: the theme, the colour schemes, search, feeds and fonts",
             rows=[("$", "cat zola.toml"), ("kv", ("theme", "terminus (a git submodule)")), ("kv", ("color_scheme", "errorno-dark · errorno-light")),
                   ("kv", ("search", "an index zola builds")), ("kv", ("feeds", "atom · one per tag and category")),
-                  ("kv", ("fonts", "outfit + space mono, served by the site"))],
+                  ("kv", ("fonts", "archivo + sometype mono, served by the site"))],
             rows_m=[("$", "cat zola.toml"), ("kv", ("theme", "terminus")), ("kv", ("color_scheme", "errorno-dark/light")),
                     ("kv", ("search", "built by zola")), ("kv", ("feeds", "atom, per tag"))],
         ),

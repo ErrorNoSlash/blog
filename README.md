@@ -79,16 +79,18 @@ zola build                 # output in public/
 
 <br>
 
-The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Sometype Mono for text and code, Archivo for titles, square cells with thin lines like the contact page, only a few round things (the theme button, read more and the footer bar), the same tile preloader (first visit in a browser only), rolling text on links and pills, squares that fill from the side the mouse comes in and, on desktop, the same round cursor. All of it sits on top of Terminus, which stays untouched:
+The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Sometype Mono for text and code, Archivo for titles, square boxes with few lines, only a few round things (the theme button, read more and the footer bar), the same tile preloader (first visit in a browser only), rolling text on links and pills, squares that fill from the side the mouse comes in and, on desktop, the same round cursor. All of it sits on top of Terminus, which stays untouched:
 
 | File | What it does |
 |---|---|
 | `static/css/custom-palette.css` | the colours of the two schemes |
 | `static/css/errornoslash.css` | fonts, header, boxes, posts, code, footer, notices, preloader and cursor |
 | `static/fonts/` | Archivo and Sometype Mono (SIL Open Font License, see the `-OFL.txt` files) |
-| `static/js/firstPaint.js`, `preloader.js`, `cursor.js`, `helpers.js` | shared with the portfolio: the saved theme, the preloader and the cursor |
+| `static/js/helpers.js`, `cursor.js`, `themeReveal.js`, `copy.js` | the same files as on my other sites |
+| `static/js/firstPaint.js`, `preloader.js` | the saved theme and the tiles of the preloader |
+| `static/images/blog-cover.png` | the share image (1200×630) |
 | `static/js/textRoll.js`, `static/js/directionFill.js` | the hover effects: rolling words, squares that fill |
-| `static/js/mailHint.js`, `static/js/copy.js` | offers the mail page when no mail app opens, and its copy button |
+| `static/js/mailHint.js` | offers the mail page when no mail app opens |
 | `templates/404.html`, `templates/mail.html` | page not found and no mail app |
 | `templates/base.html` | the theme's base template plus the fonts, the effects and the notice without JavaScript |
 | `templates/partials/footer.html` | the footer: the socials as square cells and the copyright bar (shadows the theme's) |
@@ -100,7 +102,7 @@ The design matches my [portfolio](https://hello.errornoslash.be) and [contact pa
 | `errorno-dark` (default) | `#040507` | `#ececec` | `#ececec` |
 | `errorno-light` | `#e4e4e4` | `#1a1a1a` | `#1a1a1a` |
 
-The nav has a scheme picker (persisted in localStorage). Its scheme list is defined in `static/js/theme-switcher.js`, which **shadows the theme's copy** — Zola prefers same-path site files over theme files. If the submodule is updated (`git submodule update --remote themes/terminus`), diff the shadowed files (`static/js/theme-switcher.js` and everything in `templates/`) against upstream in case they changed.
+The nav has a theme picker (kept in localStorage), its icon turns from a sun into a moon. Its scheme list is defined in `static/js/theme-switcher.js`, which **shadows the theme's copy** — Zola prefers same-path site files over theme files. If the submodule is updated (`git submodule update --remote themes/terminus`), diff the shadowed files (`static/js/theme-switcher.js` and everything in `templates/`) against upstream in case they changed.
 
 To adjust colors, edit the variables in `static/css/custom-palette.css`; scheme names there must match the keys in `theme-switcher.js` and `color_scheme` in `zola.toml`.
 
@@ -151,7 +153,7 @@ Tags and categories are configured in `zola.toml` (`taxonomies`); a tag page is 
 
 <br>
 
-No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) and [docs](https://github.com/ErrorNoSlash/docs) READMEs, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The site's fonts (Outfit and Space Mono) are embedded in each one, only the letters they need.
+No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) and [docs](https://github.com/ErrorNoSlash/docs) READMEs, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The fonts of the previous design (Outfit and Space Mono) are embedded in each one, only the letters they need.
 
 | piece | what moves |
 | --- | --- |
