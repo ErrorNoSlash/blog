@@ -43,6 +43,7 @@
     <script src="{{ get_url(path="js/copy-code-to-clipboard.js", cachebust=true) }}" defer></script>
     {%- endif %}
     {%- if config.extra.color_scheme_switcher %}
+    <script src="{{ get_url(path="js/themeReveal.js", cachebust=true) }}" defer></script>
     <script src="{{ get_url(path="js/theme-switcher.js", cachebust=true) }}" defer></script>
     {%- endif %}
     {#- after the theme picker, it adds its own buttons -#}
@@ -87,7 +88,7 @@
 
     {# Social media meta tags -#}
     {#- FIXME: Refactor all of these to blocks/set-blocks when Tera V2 is available. -#}
-    {#- See this GitHub comment: https://github.com/Keats/tera/issues/637#issuecomment-2974769236 -#}
+    {#- https://github.com/Keats/tera/issues/637#issuecomment-2974769236 -#}
     {%- if current_path and current_path == "/" -%}
     {%- set page_title = config.title -%}
     <meta property="og:title" content="{{ page_title }}">
@@ -172,8 +173,7 @@
     <meta name="fediverse:creator" content="{{ config.extra.fediverse_creator }}">
     {%- endif -%}
 
-    {#- Site-wide share preview: applies to the home page, every post and every
-       listing, unless a page/section sets its own extra.social_media_image above. -#}
+    {#- the share picture, unless a page sets its own -#}
     {%- set has_custom = (page.extra.social_media_image.path is defined) or (section.extra.social_media_image.path is defined) -%}
     {%- if not has_custom %}
     <meta property="og:image" content="{{ get_url(path='images/blog-cover.png') | safe }}">
@@ -227,9 +227,7 @@
         {% block main %}{% endblock %}
     </main>
     {%- if current_path is defined and current_path == "/" %}
-    {#- front page: the intro fills the first screen, like the hero of the other sites, once the posts and the
-        footer under it are at least a screen tall (before that there is nothing to scroll to). it runs here,
-        before the page is first drawn, so nothing jumps (css/errornoslash.css, FRONT PAGE) -#}
+    {#- the intro fills the first screen once there are enough posts, before the page is drawn -#}
     <script>
         (function () {
             const intro = document.querySelector("main > .framed:first-child");

@@ -1,7 +1,4 @@
-/* the look of hello.errornoslash.be and contact.errornoslash.be on top of the terminus theme: the same
-   fonts, square cells with thin lines and hard shadows, and only a few round things (the theme button,
-   read more and the footer bar), like on the contact site. only the design changes here, the layout
-   and everything the theme does stay the same. the colours live in custom-palette.css */
+/* the look of the other sites on top of the terminus theme */
 
 /* FONTS (served from this site, the same files as the other sites) */
 @font-face {
@@ -43,8 +40,7 @@
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* THEME SWITCH (theme-switcher.js): for the length of a switch nothing fades and nothing moves, so the page
-   is restyled once and the picture in the circle stays still while it grows, which phones need to keep up */
+/* THEME SWITCH: nothing else moves while the circle grows */
 .theme-switching,
 .theme-switching *,
 .theme-switching *::before,
@@ -58,8 +54,7 @@
     animation: none;
 }
 
-/* the new colours grow out of the theme's button as a circle (theme-switcher.js sets where, how big and how
-   long). in css, so the circle is there from the very first frame */
+/* the new colours grow out of the button as a circle */
 ::view-transition-new(root) {
     mix-blend-mode: normal;
     animation: theme-reveal var(--reveal-time, 0.6s) var(--ease-out) both;
@@ -102,8 +97,7 @@ main :is(h1, h2, h3, h4) {
     letter-spacing: -0.01em;
 }
 
-/* a page's own title (archive, tags, projects): heavy, in capitals, a little bigger than the post titles,
-   about the size the theme had */
+/* the title of a page: archive, tags, projects */
 main> h1,
 main> header.content:not(.framed)> h1 {
     margin-bottom: 0.5rem;
@@ -113,14 +107,14 @@ main> header.content:not(.framed)> h1 {
 }
 
 /* HEADER */
-/* the logo: the blog's name in archivo on a filled square block, like ds/ in the corner of the contact site */
+/* the logo: a filled block, like ds/ on the other sites */
 .logo {
     padding: 0.35rem 0.75rem 0.4rem;
     font: 900 1.25rem / 1 var(--font-display);
     letter-spacing: -0.01em;
 }
 
-/* the stripes after the logo become one thin line, like the lines of the frame on the other sites */
+/* one thin line instead of the stripes of the theme */
 .header-logo-container::after {
     height: var(--line-width);
     align-self: center;
@@ -128,13 +122,12 @@ main> header.content:not(.framed)> h1 {
     background: var(--line-color);
 }
 
-/* the menu: small capitals with a slash between them, like "website / blog / git" on the contact site */
+/* the menu: small capitals with a slash between them */
 .main-menu-items {
     gap: 0.5rem;
     align-items: center;
 
-    /* a link: no line under it until you point at it (the theme button keeps its own look). the line is
-       drawn as a background, so it can grow in from the left */
+    /* a link: the line under it grows in from the left */
     &>li:not(.theme-selector)>a {
         display: inline-flex;
         background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 var(--line-width);
@@ -158,7 +151,7 @@ main> header.content:not(.framed)> h1 {
     }
 }
 
-/* the theme picker's button: a pill, one of the few round things, like who? and shell? on the contact site */
+/* the button of the theme picker: a pill */
 .main-menu-items .theme-selector .theme-trigger {
     display: inline-flex;
     justify-content: center;
@@ -175,8 +168,7 @@ main> header.content:not(.framed)> h1 {
     }
 }
 
-/* the theme picker's list: a square box with a line and a hard grey shadow, holding one card per theme,
-   like the menu on phones */
+/* the list of the theme picker: a box with a card per theme */
 .main-menu-items .theme-selector .theme-dropdown {
     margin-top: 0.4rem;
     padding: 0.5rem;
@@ -218,7 +210,7 @@ main> header.content:not(.framed)> h1 {
     font: 700 0.8125rem var(--font-mono);
 }
 
-/* phones: the menu opens under its button as a small box of cards, like the more posts cards under a post */
+/* phones: the menu opens under its button as a box of cards */
 @media (max-width: 684px) {
     .main-menu-items:popover-open {
         width: min(16rem, calc(100vw - 2rem));
@@ -250,7 +242,7 @@ main> header.content:not(.framed)> h1 {
         }
     }
 
-    /* the theme picker under the links, over the whole width (on wide screens it sits at the far right) */
+    /* the theme picker under the links, over the whole width */
     .main-menu-items .theme-selector {
         width: 100%;
         margin: 0.25rem 0 0;
@@ -260,7 +252,7 @@ main> header.content:not(.framed)> h1 {
             display: flex;
         }
 
-        /* its list opens in the box, under the pill: the theme cards straight in the box, no second box */
+        /* its cards straight in the box */
         .theme-dropdown {
             width: 100%;
             margin: 0.5rem 0 0;
@@ -273,8 +265,7 @@ main> header.content:not(.framed)> h1 {
 }
 
 /* BOXES */
-/* the framed intro (dias@stas:~/blog $) and other framed boxes: a square cell with a thin line, like
-   the cells of the contact site */
+/* the framed intro and other framed boxes */
 .framed {
     padding: clamp(1.1rem, 3vw, 1.75rem);
     border: var(--line);
@@ -287,16 +278,13 @@ main> header.content:not(.framed)> h1 {
     }
 }
 
-/* FRONT PAGE: once there are enough posts, the intro fills the first screen like the hero of the other
-   sites and the posts start right under it (the script at the end of templates/base.html sets has-hero
-   and --hero-top, how far down the intro starts) */
+/* FRONT PAGE: the intro fills the first screen (templates/base.html) */
 .has-hero main>.framed:first-child {
     position: relative;
     min-height: calc(100svh - var(--hero-top) - 1.5625rem);
     margin-bottom: 1.5625rem;
 
-    /* a quiet line at the bottom of the box that says there is more under it (not read out); placed on
-       the bottom edge so the paragraphs above keep their normal spacing */
+    /* says that there is more under it */
     &::after {
         content: "latest posts below" / "";
         position: absolute;
@@ -311,8 +299,7 @@ main> header.content:not(.framed)> h1 {
 }
 
 /* POSTS */
-/* a post's title: heavy, in capitals, like the link names on the contact site, at about the size of
-   the theme's titles so a list of posts stays calm */
+/* the title of a post */
 .post-title {
     padding-bottom: 0;
     border-bottom: none;
@@ -392,14 +379,12 @@ ul.post-meta {
     }
 }
 
-/* the project cards on the projects page (styled in content/projects/_index.md): square, like the cells */
+/* the cards on the projects page */
 .proj-card {
     border-radius: 0;
 }
 
-/* MORE POSTS (templates/page.html): a small label with a line after it, then one card per post (newer,
-   older), filled with the card colour and drawn with the site's thin line. which way and the date on top,
-   the name under them. the cards stack, so one or two look the same */
+/* MORE POSTS (templates/page.html): a card for the newer and the older post */
 .post-navigation {
     margin-top: 3rem;
 }
@@ -437,7 +422,7 @@ ul.post-meta {
     }
 }
 
-/* one post: which way and the date on the first line, the name over the whole width under them */
+/* the direction and the date above the name */
 .post-navigation-link {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -464,7 +449,7 @@ ul.post-meta {
     justify-self: end;
 }
 
-/* the name of the post: heavy, in capitals, like the post titles but smaller, under the first line */
+/* the name of the post */
 .post-navigation-name {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -473,8 +458,7 @@ ul.post-meta {
 }
 
 /* CODE */
-/* code and keys in sometype mono too, like everything else: the theme's fira code (about 80kb a weight)
-   then never downloads. the theme sets its font with !important, so this has to as well */
+/* sometype mono for code too, so the font of the theme never downloads */
 :is(code, kbd) {
     font-family: var(--font-mono) !important;
 }
@@ -512,8 +496,7 @@ blockquote {
     border: var(--line);
 }
 
-/* the footer bar: one filled pill, the name and the year on the left, small chips on the right (the same
-   bar as on the other sites) */
+/* the footer bar: one filled pill, the same on every site */
 .footer-pill {
     display: flex;
     flex-wrap: wrap;
@@ -525,20 +508,20 @@ blockquote {
     background: var(--accent-color);
     color: var(--background-color);
 
-    /* the narrowest phones (a folded phone is 280px wide): a little less room, so it still fits on one line */
+    /* folded phones: a bit less room, so it fits on one line */
     @media (max-width: 19.375rem) {
         gap: 0.5rem;
         padding-left: 0.85rem;
     }
 
-    /* narrower still: the two halves stack, centred, in a bar with softer corners instead of a long oval */
+    /* narrower still: the halves stack */
     @media (max-width: 17.1875rem) {
         justify-content: center;
         padding: 0.6rem;
         border-radius: 1.25rem;
     }
 
-    /* each half on one line: the name and the year lined up on their text, the chips side by side */
+    /* each half on one line */
     &>span {
         display: inline-flex;
         align-items: center;
@@ -558,16 +541,14 @@ blockquote {
         opacity: 0.55;
     }
 
-    /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at
-       (its motion is in BUTTONS IN MOTION) */
+    /* a small pill that turns into an outline */
     .footer-chip {
         padding: 0.225rem 0.65rem;
         border-radius: var(--pill-radius);
         background: var(--background-color);
         box-shadow: inset 0 0 0 var(--line-width) var(--background-color);
         color: var(--text-color);
-        /* archivo, like the name: it sits in the middle of its line the same way in every browser (sometype mono sits
-           higher in chrome than in firefox) */
+        /* archivo sits on the same height in every browser */
         font: 700 0.75rem / 1.1 var(--font-display);
         letter-spacing: 0.02em;
         text-decoration: none;
@@ -593,8 +574,8 @@ blockquote {
     }
 }
 
-/* BUTTONS IN MOTION: small and quick, so the buttons answer the pointer without moving the page around */
-/* the pills (theme, menu on phones, read more, the footer chips): their colours change softly, a press pushes them in a little */
+/* BUTTONS IN MOTION */
+/* the pills: a press pushes them in a little */
 :is(.main-menu-items .theme-selector .theme-trigger, .main-menu-dropdown-button, .read-more, .footer-chip) {
     transition: background-color 0.15s, color 0.15s, transform 0.15s var(--ease-out);
 
@@ -604,8 +585,7 @@ blockquote {
     }
 }
 
-/* the cards (more posts, the themes, the menu on phones, the socials): their line takes the text colour,
-   a press puts them down */
+/* the cards: a press puts them down */
 :is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .main-menu-items:popover-open>li:not(.theme-selector)>a, .footer .socials .social-link) {
     transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out), border-color 0.15s, background-color 0.15s, color 0.15s;
 
@@ -621,8 +601,7 @@ blockquote {
     }
 }
 
-/* with a mouse, a card also lifts a little onto a hard grey shadow, like the theme list (not on touch
-   screens, where it would stay lifted after a tap) */
+/* a mouse lifts them onto a hard shadow */
 @media (hover: hover) {
     :is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .footer .socials .social-link):hover {
         transform: translate(-0.1875rem, -0.1875rem);

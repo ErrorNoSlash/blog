@@ -1,5 +1,4 @@
-{#- the theme's page template with a cleaner "more posts" at the bottom (styled in css/errornoslash.css);
-    the rest is the same as themes/terminus/templates/page.html -#}
+{#- the page of the theme with other "more posts" -#}
 {% extends "base.html" %}
 
 {%- block title -%}
@@ -33,8 +32,7 @@
 {%- filter indent -%}{%- filter indent %}
 </article>
 {%- if page.lower or page.higher %}
-{#- more posts: one row per neighbouring post, the newer one first (page.lower is the newer post, page.higher
-    the older one: the blog is sorted newest first). one row or two, the list looks the same -#}
+{#- more posts: the newer one first (page.lower is the newer one) -#}
 <nav class="post-navigation" aria-label="More posts">
     <h2 class="post-navigation-title">more posts</h2>
     <ul class="post-navigation-list">

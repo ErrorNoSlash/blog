@@ -1,5 +1,4 @@
-{#- the theme's post macros, only "read more" has no arrow here; the rest is the same as
-    themes/terminus/templates/macros/post.html -#}
+{#- the macros of the theme, "read more" without an arrow -#}
 {%- macro excerpt(page) -%}
 <article class="post">
     {{ post_macros::header(page=page, heading="h2", is_excerpt=true) | indent | safe }}
