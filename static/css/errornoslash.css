@@ -166,10 +166,10 @@ main> header.content:not(.framed)> h1 {
     font-size: 0.8125rem;
     font-weight: 700;
 
-    /* pointing at it: it fills in */
+    /* pointing at it: it fills in (hoverFill.js), the theme's own hover colours stay out */
     &:hover {
-        background: var(--accent-color);
-        color: var(--background-color);
+        background: var(--background-color);
+        color: var(--accent-color);
     }
 }
 
@@ -425,11 +425,20 @@ ul.post-meta {
     font: 900 1rem / 1.2 var(--font-display);
     text-decoration: none;
 
-    /* pointing at it: it flips to an outline */
-    &:is(:hover, :focus-visible) {
+    /* reached with the keyboard: it flips to an outline (a mouse fills it, hoverFill.js) */
+    &:focus-visible {
         background: transparent;
         color: var(--accent-color);
     }
+}
+
+/* the theme's own hover colour for buttons stays out, the fill does the work */
+button.read-more:hover:not(:focus-visible) {
+    background: var(--accent-color);
+}
+
+.main-menu-dropdown-button:hover {
+    background: transparent;
 }
 
 /* the cards on the projects page */
@@ -616,14 +625,6 @@ blockquote {
             background: transparent;
             color: var(--background-color);
         }
-
-        /* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
-        @media (hover: hover) and (pointer: fine) {
-            &:hover {
-                background: transparent;
-                color: var(--background-color);
-            }
-        }
     }
 }
 
@@ -698,7 +699,7 @@ blockquote {
     }
 }
 
-/* DIRECTIONAL FILL (directionFill.js): squares fill from the side the mouse comes in */
+/* HOVER FILL (hoverFill.js): a circle opens where the mouse comes in */
 .has-fill {
     position: relative;
     overflow: hidden;
@@ -711,6 +712,12 @@ blockquote {
     backdrop-filter: invert(1);
     clip-path: inset(0 0 100% 0);
     pointer-events: none;
+}
+
+/* the chips have their line inside, so the fill stays within it */
+.footer-chip > .fill {
+    inset: var(--line-width);
+    border-radius: inherit;
 }
 
 /* keeps the emoji of the theme list grey instead of blue */
@@ -760,7 +767,7 @@ blockquote {
         background: transparent;
         color: var(--accent-color);
 
-        &:is(:hover, :focus-visible) {
+        &:focus-visible {
             background: var(--accent-color);
             color: var(--background-color);
         }

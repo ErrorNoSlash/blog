@@ -51,7 +51,7 @@
     <script src="{{ get_url(path="js/theme-switcher.js", cachebust=true) }}" defer></script>
     {%- endif %}
     {#- after the theme picker, it adds its own buttons -#}
-    {%- for script in ["textRoll", "directionFill", "copy", "mailHint"] %}
+    {%- for script in ["textRoll", "hoverFill", "copy", "mailHint"] %}
     <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
     {%- endfor %}
     {%- if config_macros::get(setting="katex", default_global_value=false) == "true" %}

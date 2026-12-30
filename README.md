@@ -89,7 +89,7 @@ The design matches my [portfolio](https://hello.errornoslash.be) and [contact pa
 | `static/js/helpers.js`, `cursor.js`, `themeReveal.js`, `copy.js` | the same files as on my other sites |
 | `static/js/firstPaint.js`, `preloader.js` | the saved theme and the tiles of the preloader |
 | `static/images/blog-cover.png` | the share image (1200×630) |
-| `static/js/textRoll.js`, `static/js/directionFill.js` | the hover effects: rolling words, squares that fill |
+| `static/js/textRoll.js`, `static/js/hoverFill.js` | the hover effects: rolling words, and a circle of colour that opens under the mouse |
 | `static/js/mailHint.js` | offers the mail page when no mail app opens |
 | `templates/404.html`, `templates/mail.html` | page not found and no mail app |
 | `templates/base.html` | the theme's base template plus the fonts, the effects and the notice without JavaScript |
