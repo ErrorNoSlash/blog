@@ -724,7 +724,7 @@ blockquote {
     }
 }
 
-/* HOVER FILL (hoverFill.js): a circle opens where the mouse comes in */
+/* HOVER FILL (hoverFill.js): from the side the mouse comes in */
 .has-fill {
     position: relative;
     overflow: hidden;

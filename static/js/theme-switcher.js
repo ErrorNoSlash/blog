@@ -78,7 +78,7 @@ if (themeMenu) {
     optionLinks.forEach(function (option) {
         option.addEventListener("click", function (e) {
             e.preventDefault();
-            if (option.dataset.theme !== keptTheme) revealTheme(option, function () { keepTheme(option.dataset.theme); }, colorBrowserBar);
+            if (option.dataset.theme !== keptTheme) revealTheme(trigger, function () { keepTheme(option.dataset.theme); }, colorBrowserBar);
             optionLinks.forEach(function (link) { link.classList.toggle("current", link === option); });
             setOpen(false);
         });

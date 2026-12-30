@@ -37,7 +37,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ config.extra.favicon_emoji }}</text></svg>">
     {%- endif %}
 
-    {%- for script in ["helpers", "smoothScroll", "preloader", "cursor"] %}
+    {%- for script in ["helpers", "lenis.min", "smoothScroll", "preloader", "cursor"] %}
     <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
     {%- endfor %}
     {%- if config.extra.close_responsive_menu_on_resize %}
