@@ -131,7 +131,7 @@ main> header.content:not(.framed)> h1 {
     align-items: center;
 
     /* a link: the line under it grows in from the left */
-    &>li:not(.theme-selector)>a {
+    & > li:not(.theme-selector)>a {
         display: inline-flex;
         background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 var(--line-width);
         font-size: 0.8125rem;
@@ -142,12 +142,12 @@ main> header.content:not(.framed)> h1 {
     }
 
     /* with the keyboard: a thin line grows in under it (a mouse makes the word roll) */
-    &>li:not(.theme-selector)>a:focus-visible {
+    & > li:not(.theme-selector)>a:focus-visible {
         background-size: 100% var(--line-width);
     }
 
     /* the slash between two links (not before the theme picker) */
-    &>li:not(.theme-selector)+li:not(.theme-selector)::before {
+    & > li:not(.theme-selector)+li:not(.theme-selector)::before {
         content: "/";
         margin-inline-end: 0.5rem;
         color: var(--line-color);
@@ -296,12 +296,12 @@ html:not([data-theme="errorno-light"]) .theme-mark {
     }
 
     /* no slashes in the column: every link is its own card */
-    .main-menu-items>li:not(.theme-selector)+li:not(.theme-selector)::before {
+    .main-menu-items > li:not(.theme-selector)+li:not(.theme-selector)::before {
         content: none;
     }
 
     /* one link: a card with the site's thin line, its line takes the text colour when tapped */
-    .main-menu-items>li:not(.theme-selector)>a {
+    .main-menu-items > li:not(.theme-selector)>a {
         display: flex;
         align-items: center;
         padding: 0.7rem 0.9rem;
@@ -352,7 +352,7 @@ html:not([data-theme="errorno-light"]) .theme-mark {
 }
 
 /* FRONT PAGE: the intro fills the first screen (templates/base.html) */
-.has-hero main>.framed:first-child {
+.has-hero main > .framed:first-child {
     position: relative;
     min-height: calc(100svh - var(--hero-top) - 1.5625rem);
     margin-bottom: 1.5625rem;
@@ -421,7 +421,7 @@ ul.post-meta {
     text-transform: uppercase;
 
     /* the slash between two tags */
-    &>span:not([role="separator"])+span:not([role="separator"])::before {
+    & > span:not([role="separator"])+span:not([role="separator"])::before {
         content: "/";
         margin-inline-end: 0.5rem;
         color: var(--line-color);
@@ -504,7 +504,7 @@ button.read-more:hover:not(:focus-visible) {
     list-style: none;
 
     /* one card */
-    &>li {
+    & > li {
         margin: 0;
     }
 }
@@ -551,7 +551,7 @@ button.read-more:hover:not(:focus-visible) {
 }
 
 /* inline code: a small square chip on the card colour */
-:not(pre)>code {
+:not(pre) > code {
     padding: 0.05rem 0.35rem;
     border: none;
     background: var(--surface);
@@ -609,7 +609,7 @@ blockquote {
     }
 
     /* each half on one line */
-    &>span {
+    & > span {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
@@ -665,7 +665,7 @@ blockquote {
 }
 
 /* the cards: a press puts them down */
-:is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .main-menu-items:popover-open>li:not(.theme-selector)>a, .footer .socials .social-link) {
+:is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .main-menu-items:popover-open > li:not(.theme-selector)>a, .footer .socials .social-link) {
     transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out), border-color 0.15s, background-color 0.15s, color 0.15s;
 
     /* pointing at a card or tabbing to it: the line takes the text colour */
