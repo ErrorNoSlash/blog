@@ -7,7 +7,8 @@
     /* the extra colours the site styles use (errornoslash.css) */
     --surface: #1c1c1c;
     --line-color: #8a8a8a;
-    color-scheme: dark;
+    --scheme: dark;
+    color-scheme: var(--scheme);
 }
 
 /* errornoslash light: the light theme of the other sites */
@@ -18,5 +19,5 @@
     --footnote-color: rgba(26, 26, 26, 0.6);
     --surface: #f6f6f6;
     --line-color: #6f6f6f;
-    color-scheme: light;
+    --scheme: light;
 }

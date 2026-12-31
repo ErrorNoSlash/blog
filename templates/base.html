@@ -37,7 +37,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ config.extra.favicon_emoji }}</text></svg>">
     {%- endif %}
 
-    {%- for script in ["helpers", "lenis.min", "smoothScroll", "preloader", "cursor"] %}
+    {%- for script in ["helpers", "lenis.min", "smoothScroll", "pageCover", "loading", "preloader", "cursor"] %}
     <script src="{{ get_url(path="js/" ~ script ~ ".js", cachebust=true) }}" defer></script>
     {%- endfor %}
     {%- if config.extra.close_responsive_menu_on_resize %}
@@ -88,7 +88,6 @@
     <meta name="robots" content="index, follow">
     {%- endblock %}
     <meta name="theme-color" content="#040507">
-    <meta name="color-scheme" content="dark light">
 
     {# Social media meta tags -#}
     {#- FIXME: Refactor all of these to blocks/set-blocks when Tera V2 is available. -#}
@@ -196,8 +195,8 @@
     {#- the count of the preloader #}
     <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
 
-    {#- the tiles of the preloader #}
-    <canvas class="cover" id="cover" aria-hidden="true"></canvas>
+    {#- covers the page until the preloader is there #}
+    <div class="cover" aria-hidden="true"></div>
 
     {#- custom cursor, mouse only #}
     <div class="cursor" data-cursor aria-hidden="true"></div>

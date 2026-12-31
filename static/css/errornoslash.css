@@ -40,6 +40,16 @@
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* or a dark page fills the see-through frames of browser add-ons with white */
+:root > * {
+    color-scheme: only light;
+}
+
+pre,
+.wide-container {
+    color-scheme: var(--scheme);
+}
+
 /* THEME SWITCH: only its icon moves while the circle grows */
 .theme-switching,
 .theme-switching :not(.theme-mark *),
@@ -300,7 +310,7 @@ html:not([data-theme="errorno-light"]) .theme-mark {
         content: none;
     }
 
-    /* one link: a card with the site's thin line, its line takes the text colour when tapped */
+    /* one link: a card with the site's thin line */
     .main-menu-items > li:not(.theme-selector)>a {
         display: flex;
         align-items: center;
@@ -814,18 +824,12 @@ blockquote {
     }
 }
 
-/* PRELOADER: covers the page until the script takes over */
+/* PRELOADER: tiles that fill in and shrink away (preloader.js) */
 .cover {
     position: fixed;
     inset: 0;
     z-index: 1110;
-    width: 100%;
-    height: 100%;
     visibility: hidden;
-}
-
-.cover.is-covering {
-    visibility: visible;
 }
 
 .is-loading .cover {
@@ -840,14 +844,30 @@ blockquote {
     }
 }
 
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    overflow: hidden;
+    background: var(--background);
+
+    &.is-leaving {
+        background: none;
+    }
+
+    & > div {
+        position: absolute;
+        background: var(--foreground);
+        opacity: 0;
+        will-change: transform, opacity;
+    }
+}
+
 /* the count of the preloader */
 .cover-number {
     position: fixed;
     inset: 0;
     z-index: 1111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: #fff;
     mix-blend-mode: difference;
     opacity: 0;
@@ -860,19 +880,29 @@ blockquote {
     transition:
         opacity 160ms ease,
         visibility 0s 160ms;
-}
 
-.cover-number.is-counting {
-    opacity: 1;
-    visibility: visible;
-    transition: none;
-}
+    &.is-counting {
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+    }
 
-.cover-number i {
-    margin-left: 0.3em;
-    transform: translateY(-1.35em);
-    font: 700 0.2em/1 var(--font-mono);
-    letter-spacing: 0;
+    /* one for every step, they flip (loading.js) */
+    & > div {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+    }
+
+    & i {
+        margin-left: 0.3em;
+        transform: translateY(-1.35em);
+        font: 700 0.2em/1 var(--font-mono);
+        letter-spacing: 0;
+    }
 }
 
 /* CURSOR: one circle that inverts what is under it */
@@ -912,7 +942,7 @@ blockquote {
     }
 }
 
-/* PHONE ON ITS SIDE: asks to turn it upright, never on a computer or with the keyboard open */
+/* PHONE ON ITS SIDE: asks to turn it upright */
 .rotate-notice {
     display: none;
     position: fixed;
