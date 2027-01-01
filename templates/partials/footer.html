@@ -29,5 +29,5 @@
 {#- the footer bar: the name and the year, then small chips -#}
 <div class="footer-pill">
     <span><b>{{ config.author }}</b> <small>&copy;<time>{{ now() | date(format="%Y") }}</time></small></span>
-    <span><a class="footer-chip" href="https://www.getzola.org" title="built with zola">zola</a> {% if current_path is defined %}<a class="footer-chip" href="#">top</a>{% endif %}</span>
+    <span><a class="footer-chip" href="https://www.getzola.org" title="{{ trans(key="built_with", lang=lang) }} zola">zola</a> {% if current_path is defined %}<a class="footer-chip" href="#">top</a>{% endif %}</span>
 </div>

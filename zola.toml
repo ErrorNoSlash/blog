@@ -9,11 +9,111 @@ theme = "terminus"
 compile_sass = true
 generate_feeds = true
 build_search_index = true
+default_language = "en"
 
 taxonomies = [
     { name = "tags", feed = true },
     { name = "categories", feed = true, paginate_by = 5 },
 ]
+
+# dutch, under /nl/: every page has a .nl.md next to the english one
+[languages.nl]
+title = "DS-blog"
+description = "Hallo, dit is mijn blog. Ik documenteer hier de projecten die ik maak."
+generate_feeds = true
+taxonomies = [
+    { name = "tags", feed = true },
+    { name = "categories", feed = true, paginate_by = 5 },
+]
+
+# the words of the site itself, in both languages
+[translations]
+locale = "en_GB"
+blog = "blog"
+archive = "archive"
+tags = "tags"
+categories = "categories"
+projects = "projects"
+language = "Read this in English"
+skip = "Skip to main content"
+menu = "Menu"
+main_menu = "Main menu"
+newer_posts = "newer posts"
+older_posts = "older posts"
+all_posts = "all posts"
+more_posts = "more posts"
+newer = "newer"
+older = "older"
+posts_from = "Posts from"
+posts_for = "Posts for:"
+post = "post"
+published = "Published on"
+last_updated = "last updated"
+updated = "Updated"
+draft = "DRAFT"
+read_more = "read more"
+read_more_about = "Read more about"
+read = "read"
+words = "words"
+written_by = "Written by"
+reading_time = "Reading time"
+not_found = "Page not found"
+no_such_page = "error: no such page"
+not_found_text = "This page does not exist. Maybe a typo in the address, or it moved."
+back_home = "back home"
+copied = "copied!"
+select_it = "select it"
+copy_address = "copy address"
+try_again = "try again"
+built_with = "built with"
+rotate = "turn your phone upright"
+portrait = "this site is made for portrait"
+no_js = "error: javascript is disabled in this browser"
+no_js_text = "You can still read everything here. Only the theme picker and the animations need JavaScript."
+
+[languages.nl.translations]
+locale = "nl_BE"
+blog = "blog"
+archive = "archief"
+tags = "tags"
+categories = "categorieën"
+projects = "projecten"
+language = "Lees dit in het Nederlands"
+skip = "Ga naar de inhoud"
+menu = "Menu"
+main_menu = "Hoofdmenu"
+newer_posts = "nieuwere posts"
+older_posts = "oudere posts"
+all_posts = "alle posts"
+more_posts = "meer posts"
+newer = "nieuwer"
+older = "ouder"
+posts_from = "Posts uit"
+posts_for = "Posts over:"
+post = "post"
+published = "Gepubliceerd op"
+last_updated = "laatst aangepast"
+updated = "Aangepast"
+draft = "KLAD"
+read_more = "lees meer"
+read_more_about = "Lees meer over"
+read = "lezen"
+words = "woorden"
+written_by = "Geschreven door"
+reading_time = "Leestijd"
+not_found = "Pagina niet gevonden"
+no_such_page = "error: deze pagina bestaat niet"
+not_found_text = "Deze pagina bestaat niet. Misschien een typfout in het adres, of ze is verhuisd."
+back_home = "naar home"
+copied = "gekopieerd!"
+select_it = "selecteer het"
+copy_address = "kopieer adres"
+try_again = "probeer opnieuw"
+built_with = "gebouwd met"
+rotate = "draai je telefoon rechtop"
+portrait = "deze site is gemaakt voor staand"
+no_js = "error: javascript staat uit in deze browser"
+no_js_text = "Je kan hier nog altijd alles lezen. Alleen de themakiezer en de animaties hebben JavaScript nodig."
 
 [markdown]
 render_emoji = true

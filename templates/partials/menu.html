@@ -1,0 +1,28 @@
+{#- the menu of the theme, with the other language at the end -#}
+<nav class="main-menu" aria-label="{{ trans(key="main_menu", lang=lang) }}">
+    <a class="skip-to-content" href="#main">{{ trans(key="skip", lang=lang) }}</a>
+    <button class="main-menu-dropdown-button" popovertarget="nav-menu">{{ trans(key="menu", lang=lang) }}</button>
+    <ul id="nav-menu" class="main-menu-items" aria-label="{{ trans(key="main_menu", lang=lang) }}" popover>
+        {%- for item in config.extra.main_menu -%}
+        {%- if item.url is starting_with("http") -%}
+            {%- set url = item.url -%}
+        {%- else -%}
+            {%- set trailing_slash = item.trailing_slash | default(value=false) -%}
+            {%- set url = get_url(path=item.url, trailing_slash=trailing_slash, lang=lang) -%}
+        {%- endif %}
+        <li><a href="{{ url | safe }}" {%- if item.new_tab %} target="_blank" {%- endif -%}>{{ trans(key=item.name, lang=lang) }}</a></li>
+        {%- endfor %}
+        {#- the same page in the other language, or the home page of it -#}
+        {%- if lang == "nl" %}{% set other = "en" %}{% else %}{% set other = "nl" %}{% endif %}
+        {%- set_global other_url = get_url(path="/", lang=other) %}
+        {%- for translation in page.translations | default(value=section.translations | default(value=[])) %}
+        {%- if translation.lang == other %}{% set_global other_url = translation.permalink %}{% endif %}
+        {%- endfor %}
+        {%- if term %}
+        {%- set same_term = get_taxonomy_term(kind=taxonomy.name, term=term.name, lang=other, required=false) %}
+        {%- if same_term %}{% set_global other_url = same_term.permalink %}{% endif %}
+        {%- elif taxonomy %}{% set_global other_url = get_url(path=taxonomy.name, lang=other, trailing_slash=true) %}
+        {%- endif %}
+        <li class="lang-item"><a class="lang-toggle" href="{{ other_url | safe }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{{ other }}, {{ trans(key="language", lang=other) }}">{{ other }}</a></li>
+    </ul>
+</nav>

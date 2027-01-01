@@ -11,7 +11,7 @@
     {%- set permalink = permalink ~ "#continue-reading" %}
     {{ page.summary | safe }}
     {%- endif %}
-    <a class="read-more" href="{{ permalink | safe }}" aria-label="Read more about {{ page.title }}">read more</a>
+    <a class="read-more" href="{{ permalink | safe }}" aria-label="{{ trans(key="read_more_about", lang=page.lang) }} {{ page.title }}">{{ trans(key="read_more", lang=page.lang) }}</a>
 </article>
 {%- endmacro -%}
 
@@ -22,12 +22,12 @@
     </{{ heading }}>
     <ul class="post-meta hidden">
         {% if page.draft -%}
-        <li class="draft-label">DRAFT</li>
+        <li class="draft-label">{{ trans(key="draft", lang=page.lang) }}</li>
         {% endif -%}
 
-        <li title="Published on {{ page.date | date(format="%F") }}{%- if page.updated %}, last updated {{ page.updated | date(format="%F") }}{%- endif -%}">
+        <li title="{{ trans(key="published", lang=page.lang) }} {{ page.date | date(format="%F") }}{%- if page.updated %}, {{ trans(key="last_updated", lang=page.lang) }} {{ page.updated | date(format="%F") }}{%- endif -%}">
             {{- post_macros::date(value=page.date) }}
-            {%- if page.updated %}&nbsp;[Updated: {{ post_macros::date(value=page.updated) }}]{%- endif -%}
+            {%- if page.updated %}&nbsp;[{{ trans(key="updated", lang=page.lang) }}: {{ post_macros::date(value=page.updated) }}]{%- endif -%}
         </li>
 
         {%- if page.authors %}
@@ -44,8 +44,8 @@
         <li role="separator" aria-hidden="true">::</li>
 
         {%- set reading_time = page.reading_time ~ " min" | replace(from="0 min", to="<1 min") -%}
-        {%- set word_count = [page.word_count | num_format(locale=lang), " word", page.word_count | pluralize] | join %}
-        <li title="{{ word_count }}"><time datetime="PT{{ page.reading_time }}M">{{ reading_time }}</time> read</li>
+        {%- set word_count = [page.word_count | num_format(locale=page.lang), " ", trans(key="words", lang=page.lang)] | join %}
+        <li title="{{ word_count }}"><time datetime="PT{{ page.reading_time }}M">{{ reading_time }}</time> {{ trans(key="read", lang=page.lang) }}</li>
     </ul>
 
     {%- if page.taxonomies %}

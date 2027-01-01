@@ -1,5 +1,5 @@
 /*colour fills what the mouse points at, from the side the mouse comes in*/
-const fillSquares = ".read-more, .footer-chip, .main-menu-dropdown-button, .theme-trigger, .theme-option, .post-navigation-link, .proj-card, .social-link";
+const fillSquares = ".read-more, .footer-chip, .main-menu-dropdown-button, .lang-toggle, .theme-trigger, .theme-option, .post-navigation-link, .proj-card, .social-link";
 const fillTime = 340;
 const fillEase = "cubic-bezier(0.65, 0, 0.35, 1)";
 

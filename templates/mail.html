@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {%- block title -%}
-No mail app? | {{ config.title }}
+{{ section.title }} | {{ config.title }}
 {%- endblock -%}
 
 {%- block robots -%}
@@ -12,8 +12,8 @@ No mail app? | {{ config.title }}
 <section class="framed">
     {{ section.content | safe }}
     <div class="notice-actions">
-        <button class="read-more" type="button" data-copy="dias.stas@pm.me" data-copied="copied!" data-copy-failed="select it">copy address</button>
-        <a class="read-more is-outline" href="mailto:dias.stas@pm.me">try again</a>
+        <button class="read-more" type="button" data-copy="dias.stas@pm.me" data-copied="{{ trans(key="copied", lang=lang) }}" data-copy-failed="{{ trans(key="select_it", lang=lang) }}">{{ trans(key="copy_address", lang=lang) }}</button>
+        <a class="read-more is-outline" href="mailto:dias.stas@pm.me">{{ trans(key="try_again", lang=lang) }}</a>
     </div>
 </section>
 {%- endblock -%}

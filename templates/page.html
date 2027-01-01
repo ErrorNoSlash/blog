@@ -33,13 +33,13 @@
 </article>
 {%- if page.lower or page.higher %}
 {#- more posts: the newer one first (page.lower is the newer one) -#}
-<nav class="post-navigation" aria-label="More posts">
-    <h2 class="post-navigation-title">more posts</h2>
+<nav class="post-navigation" aria-label="{{ trans(key="more_posts", lang=lang) }}">
+    <h2 class="post-navigation-title">{{ trans(key="more_posts", lang=lang) }}</h2>
     <ul class="post-navigation-list">
         {%- if page.lower %}
         <li>
             <a class="post-navigation-link" rel="next" href="{{ page.lower.permalink | safe }}">
-                <span class="post-navigation-direction">newer</span>
+                <span class="post-navigation-direction">{{ trans(key="newer", lang=lang) }}</span>
                 <span class="post-navigation-name">{{- page.lower.title | truncate(length=100, end="…") -}}</span>
                 <time class="post-navigation-date" datetime="{{ page.lower.date }}">{{ post_macros::date(value=page.lower.date) }}</time>
             </a>
@@ -48,7 +48,7 @@
         {%- if page.higher %}
         <li>
             <a class="post-navigation-link" rel="prev" href="{{ page.higher.permalink | safe }}">
-                <span class="post-navigation-direction">older</span>
+                <span class="post-navigation-direction">{{ trans(key="older", lang=lang) }}</span>
                 <span class="post-navigation-name">{{- page.higher.title | truncate(length=100, end="…") -}}</span>
                 <time class="post-navigation-date" datetime="{{ page.higher.date }}">{{ post_macros::date(value=page.higher.date) }}</time>
             </a>

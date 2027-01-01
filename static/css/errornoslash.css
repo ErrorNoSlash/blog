@@ -151,7 +151,7 @@ main> header.content:not(.framed)> h1 {
     align-items: center;
 
     /* a link: the line under it grows in from the left */
-    & > li:not(.theme-selector)>a {
+    & > li:not(.theme-selector, .lang-item)>a {
         display: inline-flex;
         background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 var(--line-width);
         font-size: 0.8125rem;
@@ -162,19 +162,20 @@ main> header.content:not(.framed)> h1 {
     }
 
     /* with the keyboard: a thin line grows in under it (a mouse makes the word roll) */
-    & > li:not(.theme-selector)>a:focus-visible {
+    & > li:not(.theme-selector, .lang-item)>a:focus-visible {
         background-size: 100% var(--line-width);
     }
 
-    /* the slash between two links (not before the theme picker) */
-    & > li:not(.theme-selector)+li:not(.theme-selector)::before {
+    /* the slash between two links (not before the language and the theme picker) */
+    & > li:not(.theme-selector, .lang-item)+li:not(.theme-selector, .lang-item)::before {
         content: "/";
         margin-inline-end: 0.5rem;
         color: var(--line-color);
     }
 }
 
-/* the button of the theme picker: a pill */
+/* the other language and the button of the theme picker: pills */
+.main-menu-items .lang-toggle,
 .main-menu-items .theme-selector .theme-trigger {
     display: inline-flex;
     justify-content: center;
@@ -185,11 +186,21 @@ main> header.content:not(.framed)> h1 {
     border-radius: var(--pill-radius);
     font-size: 0.8125rem;
     font-weight: 700;
+    text-decoration: none;
 
     /* pointing at it: it fills in (hoverFill.js), the theme's own hover colours stay out */
     &:hover {
         background: var(--background-color);
         color: var(--accent-color);
+    }
+}
+
+/* the language and the theme together at the end of the menu */
+.main-menu-items .lang-item {
+    margin-inline-start: auto;
+
+    & + .theme-selector {
+        margin-inline-start: 0;
     }
 }
 
@@ -316,12 +327,12 @@ html:not([data-theme="errorno-light"]) .theme-mark {
     }
 
     /* no slashes in the column: every link is its own card */
-    .main-menu-items > li:not(.theme-selector)+li:not(.theme-selector)::before {
+    .main-menu-items > li:not(.theme-selector, .lang-item)+li:not(.theme-selector, .lang-item)::before {
         content: none;
     }
 
     /* one link: a card with the site's thin line */
-    .main-menu-items > li:not(.theme-selector)>a {
+    .main-menu-items > li:not(.theme-selector, .lang-item)>a {
         display: flex;
         align-items: center;
         padding: 0.7rem 0.9rem;
@@ -333,6 +344,15 @@ html:not([data-theme="errorno-light"]) .theme-mark {
             border-color: var(--accent-color);
             text-decoration: none;
         }
+    }
+
+    /* the language under the links, as wide as the cards */
+    .main-menu-items .lang-item {
+        margin: 0.25rem 0 0;
+    }
+
+    .main-menu-items .lang-toggle {
+        display: flex;
     }
 
     /* the theme picker under the links, over the whole width */
@@ -787,7 +807,7 @@ blockquote {
 
 /* BUTTONS IN MOTION */
 /* the pills: a press pushes them in a little */
-:is(.main-menu-items .theme-selector .theme-trigger, .main-menu-dropdown-button, .read-more, .footer-chip) {
+:is(.main-menu-items .lang-toggle, .main-menu-items .theme-selector .theme-trigger, .main-menu-dropdown-button, .read-more, .footer-chip) {
     transition: background-color 0.15s, color 0.15s, transform 0.15s var(--ease-out);
 
     /* pressed */
@@ -797,7 +817,7 @@ blockquote {
 }
 
 /* the cards: a press puts them down */
-:is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .main-menu-items:popover-open > li:not(.theme-selector)>a, .footer .socials .social-link) {
+:is(.post-navigation-link, .main-menu-items .theme-selector .theme-dropdown a, .main-menu-items:popover-open > li:not(.theme-selector, .lang-item)>a, .footer .socials .social-link) {
     transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out), border-color 0.15s, background-color 0.15s, color 0.15s;
 
     /* pointing at a card or tabbing to it: the line takes the text colour */

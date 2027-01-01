@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {%- block title -%}
-Page not found | {{ config.title }}
+{{ trans(key="not_found", lang=lang) }} | {{ config.title }}
 {%- endblock -%}
 
 {%- block robots -%}
@@ -10,12 +10,12 @@ Page not found | {{ config.title }}
 
 {%- block main %}
 <section class="framed">
-    <h1>404: Page not found...</h1>
-    <p class="notice-log">$ cd ./this-page<br><b>error: no such page</b></p>
-    <p>This page does not exist. Maybe a typo in the address, or it moved.</p>
+    <h1>404: {{ trans(key="not_found", lang=lang) }}...</h1>
+    <p class="notice-log">$ cd ./this-page<br><b>{{ trans(key="no_such_page", lang=lang) }}</b></p>
+    <p>{{ trans(key="not_found_text", lang=lang) }}</p>
     <div class="notice-actions">
-        <a class="read-more" href="{{ get_url(path="/") }}">back home</a>
-        <a class="read-more is-outline" href="{{ get_url(path="archive", trailing_slash=true) }}">all posts</a>
+        <a class="read-more" href="{{ get_url(path="/", lang=lang) }}">{{ trans(key="back_home", lang=lang) }}</a>
+        <a class="read-more is-outline" href="{{ get_url(path="archive", trailing_slash=true, lang=lang) }}">{{ trans(key="all_posts", lang=lang) }}</a>
     </div>
 </section>
 {%- endblock -%}

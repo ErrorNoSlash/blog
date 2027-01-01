@@ -92,7 +92,7 @@
     {# Social media meta tags -#}
     {#- FIXME: Refactor all of these to blocks/set-blocks when Tera V2 is available. -#}
     {#- https://github.com/Keats/tera/issues/637#issuecomment-2974769236 -#}
-    {%- if current_path and current_path == "/" -%}
+    {%- if current_path and current_path in ["/", "/nl/"] -%}
     {%- set page_title = config.title -%}
     <meta property="og:title" content="{{ page_title }}">
     {% elif current_path -%}
@@ -162,14 +162,14 @@
     {%- endfor -%}
     {%- endif -%}
     {%- if page.authors %}
-    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:label1" content="{{ trans(key="written_by", lang=lang) }}">
     <meta name="twitter:data1" content="{{ page.authors | join(sep=", ") }}">
     {%- elif page and config.author %}
-    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:label1" content="{{ trans(key="written_by", lang=lang) }}">
     <meta name="twitter:data1" content="{{ config.author }}">
     {%- endif -%}
     {%- if page.reading_time %}
-    <meta name="twitter:label2" content="Reading time">
+    <meta name="twitter:label2" content="{{ trans(key="reading_time", lang=lang) }}">
     <meta name="twitter:data2" content="{{ page.reading_time ~ " min" | replace(from="0 min", to="<1 min") }}">
     {%- endif -%}
     {%- if config.extra.fediverse_creator %}
@@ -207,8 +207,8 @@
             <div class="rotate-notice-icon" aria-hidden="true"><span></span></div>
             <div class="rotate-notice-text">
                 <p class="rotate-notice-prompt">dias@blog:~$ rotate</p>
-                <p class="rotate-notice-title">turn your phone upright</p>
-                <p class="rotate-notice-hint">[ this site is made for portrait ]</p>
+                <p class="rotate-notice-title">{{ trans(key="rotate", lang=lang) }}</p>
+                <p class="rotate-notice-hint">[ {{ trans(key="portrait", lang=lang) }} ]</p>
             </div>
         </div>
     </div>
@@ -223,13 +223,13 @@
     <main id="main">
         <noscript>
             <section class="framed notice">
-                <p class="notice-log">$ js --status<br><b>error: javascript is disabled in this browser</b></p>
-                <p>You can still read everything here. Only the theme picker and the animations need JavaScript.</p>
+                <p class="notice-log">$ js --status<br><b>{{ trans(key="no_js", lang=lang) }}</b></p>
+                <p>{{ trans(key="no_js_text", lang=lang) }}</p>
             </section>
         </noscript>
         {% block main %}{% endblock %}
     </main>
-    {%- if current_path is defined and current_path == "/" %}
+    {%- if current_path is defined and current_path in ["/", "/nl/"] %}
     {#- the intro fills the first screen once there are enough posts, before the page is drawn -#}
     <script src="{{ get_url(path="js/fitHero.js", cachebust=true) }}"></script>
     {%- endif %}

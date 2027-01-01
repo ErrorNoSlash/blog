@@ -87,7 +87,7 @@ The design matches my [portfolio](https://hello.errornoslash.be) and [contact pa
 | `static/css/errornoslash.css` | fonts, header, boxes, posts, code, footer, notices, preloader and cursor |
 | `static/fonts/` | Archivo and Sometype Mono (SIL Open Font License, see the `-OFL.txt` files) |
 | `static/js/helpers.js`, `cursor.js`, `themeReveal.js`, `copy.js` | the same files as on my other sites |
-| `static/js/firstPaint.js`, `pageCover.js`, `loading.js`, `preloader.js` | the saved theme and the tiles of the preloader |
+| `static/js/firstPaint.js`, `pageCover.js`, `loading.js`, `preloader.js` | the saved theme and the tiles of the preloader, its time is in `firstPaint.js` |
 | `static/images/blog-cover.png` | the share image (1200×630) |
 | `static/js/textRoll.js`, `static/js/hoverFill.js` | the hover effects: rolling words, and a circle of colour that opens under the mouse |
 | `static/js/lenis.min.js`, `static/js/smoothScroll.js` | smooth scrolling with a mouse |
@@ -128,6 +128,8 @@ tags = ["nix", "zola"]
 Post body here.
 ```
 
+The Dutch version is the same file with `.nl.md` at the end and the same slug, `my-post.md` and `my-post.nl.md`; it goes to `/nl/`. The words around the posts are in `zola.toml` (`[translations]` and `[languages.nl.translations]`).
+
 Tags and categories are configured in `zola.toml` (`taxonomies`); a tag page is generated per term, with its own feed.
 
 </details>
@@ -138,7 +140,7 @@ Tags and categories are configured in `zola.toml` (`taxonomies`); a tag page is 
 <br>
 
 ```
-├── content/          # posts and pages (blog/, archive/, projects/)
+├── content/          # posts and pages (blog/, archive/, projects/), the Dutch ones end in .nl.md
 ├── static/
 │   ├── css/custom-palette.css   # the two color schemes
 │   └── js/theme-switcher.js     # shadowed switcher (two schemes only)
