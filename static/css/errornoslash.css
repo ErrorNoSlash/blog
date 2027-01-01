@@ -291,7 +291,7 @@ html:not([data-theme="errorno-light"]) .theme-mark {
     margin: 0;
     padding: 0;
     border: var(--line-width) solid var(--accent-color);
-    background: color-mix(in srgb, var(--background-color) var(--cover, 0%), transparent);
+    background: color-mix(in srgb, var(--background-color) var(--filled, 0%), transparent);
     overflow: hidden;
     pointer-events: none;
 }
@@ -974,10 +974,40 @@ blockquote {
     visibility: hidden;
 }
 
-.is-loading .cover {
+.is-loading .cover,
+.is-arriving .cover {
     visibility: visible;
     background: var(--background);
     animation: uncover 0s 6s forwards;
+}
+
+.is-arriving .cover {
+    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
+}
+
+/* the squares, one sheet that slides (pageFlip.js) */
+.page-flip {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    overflow: hidden;
+
+    & > *,
+    & .flip-solid > div {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    & .flip-solid {
+        overflow: hidden;
+    }
+
+    & canvas {
+        position: absolute;
+        image-rendering: pixelated;
+    }
 }
 
 @keyframes uncover {

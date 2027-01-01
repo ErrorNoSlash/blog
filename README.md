@@ -88,6 +88,7 @@ The design matches my [portfolio](https://hello.errornoslash.be) and [contact pa
 | `static/fonts/` | Archivo and Sometype Mono (SIL Open Font License, see the `-OFL.txt` files) |
 | `static/js/helpers.js`, `cursor.js`, `themeReveal.js`, `copy.js` | the same files as on my other sites |
 | `static/js/firstPaint.js`, `pageCover.js`, `loading.js`, `preloader.js` | the saved theme and the tiles of the preloader, its time is in `firstPaint.js` |
+| `static/js/pageFlip.js`, `pageTransition.js` | the squares between two pages |
 | `static/images/blog-cover.png` | the share image (1200×630) |
 | `static/js/textRoll.js`, `static/js/hoverFill.js` | the hover effects: rolling words, and a circle of colour that opens under the mouse |
 | `static/js/lenis.min.js`, `static/js/smoothScroll.js` | smooth scrolling with a mouse |

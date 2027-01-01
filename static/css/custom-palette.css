@@ -7,6 +7,7 @@
     /* the extra colours the site styles use (errornoslash.css) */
     --surface: #1c1c1c;
     --line-color: #8a8a8a;
+    --cover: #2a2a2a;
     --scheme: dark;
     color-scheme: var(--scheme);
 }
@@ -19,5 +20,6 @@
     --footnote-color: rgba(26, 26, 26, 0.6);
     --surface: #f6f6f6;
     --line-color: #6f6f6f;
+    --cover: #b9b9b9;
     --scheme: light;
 }
