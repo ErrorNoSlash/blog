@@ -79,7 +79,7 @@ zola build                 # output in public/, the deploy makes it smaller with
 
 <br>
 
-The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Sometype Mono for text and code, Archivo for titles, square boxes with few lines, only a few round things (the theme button, read more and the footer bar), the same tile preloader (first visit in a browser only), rolling text on links and pills, squares that fill from the side the mouse comes in and, on desktop, the same round cursor. All of it sits on top of Terminus, which stays untouched:
+The design matches my [portfolio](https://hello.errornoslash.be) and [contact page](https://contact.errornoslash.be): Sometype Mono for text and code, Archivo for titles, square boxes with few lines, only a few round things (the theme button, read more and the footer bar), the same tile preloader (first visit in a browser only), rolling text on links and pills, squares that fill from the side the mouse comes in and, on desktop, a small dot for a cursor. All of it sits on top of Terminus, which stays untouched:
 
 | File | What it does |
 |---|---|
@@ -90,6 +90,8 @@ The design matches my [portfolio](https://hello.errornoslash.be) and [contact pa
 | `static/js/firstPaint.js`, `pageCover.js`, `loading.js`, `preloader.js` | the saved theme and the tiles of the preloader |
 | `static/images/blog-cover.png` | the share image (1200×630) |
 | `static/js/textRoll.js`, `static/js/hoverFill.js` | the hover effects: rolling words, and a circle of colour that opens under the mouse |
+| `static/js/lenis.min.js`, `static/js/smoothScroll.js` | smooth scrolling with a mouse |
+| `static/js/fitHero.js`, `static/js/menuMorph.js`, `static/js/projectUrls.js` | the fitting first line, the menu that grows out of its button, long addresses that slide |
 | `static/js/mailHint.js` | offers the mail page when no mail app opens |
 | `templates/404.html`, `templates/mail.html` | page not found and no mail app |
 | `templates/base.html` | the theme's base template plus the fonts, the effects and the notice without JavaScript |

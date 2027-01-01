@@ -62,7 +62,7 @@ Joining works through a whitelist. Friends fill in a form on the join site, I ge
 
 ## What broke
 
-Not everything went smoothly. The best example happened while I was writing this post: an edit to the Minecraft compose file broke its formatting, and the next restart refused to start. Because the stacks are in git, the fix was one command to put the broken edit aside and go back to the last version that worked. Wich saved me a lot of time.
+Not everything went smoothly. The best example happened while I was writing this post: an edit to the Minecraft compose file broke its formatting, and the next restart refused to start. Because the stacks are in git, the fix was one command to put the broken edit aside and go back to the last version that worked. Which saved me a lot of time.
 
 Pinning versions turned out to be just as important. Every image and every mod is pinned to an exact version, so a restart never pulls in something new by surprise. Dependabot opens a pull request when an update is available, and I decide when it happens.
 

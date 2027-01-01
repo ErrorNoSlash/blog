@@ -9,25 +9,6 @@ sort_by = "date"
 Things I've built and keep online. Most of these live under the
 `errornoslash.be` domain.
 
-<style>
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin:1.75rem 0 0.5rem;align-items:start;}
-.proj-card{display:block;border:1px solid color-mix(in srgb, var(--text-color) 22%, transparent);border-radius:6px;padding:1rem 1.15rem;text-decoration:none;color:var(--text-color);transition:border-color .15s ease;}
-.proj-card:hover{border-color:var(--accent-color);}
-.proj-card .proj-name{color:var(--accent-color);font-weight:700;display:flex;align-items:baseline;gap:.45rem;}
-.proj-card .proj-name::before{content:"$";opacity:.55;font-weight:400;}
-.proj-card .proj-url{display:flex;gap:.4rem;align-items:baseline;margin-top:.7rem;font-size:.8em;line-height:1.4;color:var(--footnote-color);}
-.proj-card .proj-url::before{content:"\2197";flex:none;}
-.proj-url-vp{flex:1;min-width:0;overflow:hidden;white-space:nowrap;}
-.proj-url-text{display:inline-block;will-change:transform;}
-.proj-url-text.marquee{animation:proj-marquee var(--dur,7s) ease-in-out infinite alternate;}
-@keyframes proj-marquee{0%,8%{transform:translateX(0);}92%,100%{transform:translateX(var(--shift,0));}}
-.proj-card .proj-desc{display:grid;grid-template-rows:0fr;opacity:0;overflow:hidden;font-size:.9em;line-height:1.5;transition:grid-template-rows .2s ease, opacity .2s ease, margin .2s ease;margin:0;}
-.proj-card .proj-desc > span{min-height:0;}
-.proj-card:hover .proj-desc,.proj-card:focus-visible .proj-desc{grid-template-rows:1fr;opacity:1;margin:.6rem 0 0;border-top:1px solid color-mix(in srgb, var(--text-color) 15%, transparent);padding-top:.6rem;}
-@media (hover: none){
-.proj-card .proj-desc{grid-template-rows:1fr;opacity:1;margin:.6rem 0 0;border-top:1px solid color-mix(in srgb, var(--text-color) 15%, transparent);padding-top:.6rem;}
-}
-</style>
 <div class="proj-grid">
 <a class="proj-card" href="https://hello.errornoslash.be">
 <span class="proj-name">Portfolio</span>

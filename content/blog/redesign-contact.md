@@ -38,7 +38,7 @@ Larger headlines and expressive text establish hierarchy immediately, while stro
 
 ## Layout and interactivity
 
-One of the defining features of the new direction is its use of visible structure. I tried making use of the entire page and tried a less conventional layout. I also wanted the site to be much more interactive and feel more alive. I achieved this by adding a lot of effects. This is really visible on desktop a lot of the site will react to the cursor. On mobile this was less feasible as u cant really hover so i settled with making some thing clickable.  
+One of the defining features of the new direction is its use of visible structure. I tried making use of the entire page and tried a less conventional layout. I also wanted the site to be much more interactive and feel more alive. I achieved this by adding a lot of effects. This is really visible on desktop a lot of the site will react to the cursor. On mobile this was less feasible as u can't really hover so i settled with making some thing clickable.  
 
 ## Keeping It Functional
 
@@ -54,5 +54,5 @@ The redesign gave the site a complete makeover. It no longer feels empty and mak
 
 ## Final Thoughts
 
-This was my first time really trying to use AI and i think it worked out really well. AI cant be used for writing all the code but for prototyping and small snippets it worked pretty well. In the future i am probably going to try making my own small custom AI model. 
+This was my first time really trying to use AI and i think it worked out really well. AI can't be used for writing all the code but for prototyping and small snippets it worked pretty well. In the future i am probably going to try making my own small custom AI model. 
 

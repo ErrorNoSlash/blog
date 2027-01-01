@@ -9,9 +9,9 @@
     font-display: swap;
 }
 
-/* its rare signs, only fetched when a page has one */
+/* its rare signs, a family of its own: two files in one make every text slower */
 @font-face {
-    font-family: "Archivo";
+    font-family: "Archivo More";
     src: url("../fonts/archivo-more.woff2") format("woff2");
     font-weight: 400 900;
     font-stretch: 62% 125%;
@@ -35,7 +35,7 @@
 
 /* the names the rules below use, the same as on the other sites */
 :root {
-    --font-display: "Archivo", Arial, sans-serif;
+    --font-display: "Archivo", "Archivo More", Arial, sans-serif;
     --font-text: var(--font-display);
     --foreground: var(--text-color);
     --background: var(--background-color);
@@ -486,9 +486,121 @@ button.read-more:hover:not(:focus-visible) {
     background: transparent;
 }
 
-/* the cards on the projects page */
+/* PROJECTS: a card per project, its story opens when you point at it */
+.proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    align-items: start;
+    margin: 1.75rem 0 0.5rem;
+}
+
 .proj-card {
-    border-radius: 0;
+    display: block;
+    padding: 1rem 1.15rem;
+    border: 1px solid color-mix(in srgb, var(--text-color) 22%, transparent);
+    color: var(--text-color);
+    text-decoration: none;
+    transition: border-color 150ms ease;
+
+    &:hover {
+        border-color: var(--accent-color);
+    }
+
+    & .proj-name {
+        display: flex;
+        align-items: baseline;
+        gap: 0.45rem;
+        color: var(--accent-color);
+        font-weight: 700;
+
+        &::before {
+            content: "$";
+            font-weight: 400;
+            opacity: 0.55;
+        }
+    }
+
+    & .proj-url {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        margin-top: 0.7rem;
+        color: var(--footnote-color);
+        font-size: 0.8em;
+        line-height: 1.4;
+
+        &::before {
+            content: "\2197";
+            flex: none;
+        }
+    }
+
+    & .proj-desc {
+        display: grid;
+        grid-template-rows: 0fr;
+        margin: 0;
+        overflow: hidden;
+        font-size: 0.9em;
+        line-height: 1.5;
+        opacity: 0;
+        transition:
+            grid-template-rows 200ms ease,
+            opacity 200ms ease,
+            margin 200ms ease;
+
+        & > span {
+            min-height: 0;
+        }
+    }
+
+    &:is(:hover, :focus-visible) .proj-desc {
+        grid-template-rows: 1fr;
+        margin: 0.6rem 0 0;
+        padding-top: 0.6rem;
+        border-top: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
+        opacity: 1;
+    }
+
+    /* phones can't point, so there it is always open */
+    @media (hover: none) {
+        & .proj-desc {
+            grid-template-rows: 1fr;
+            margin: 0.6rem 0 0;
+            padding-top: 0.6rem;
+            border-top: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
+            opacity: 1;
+        }
+    }
+}
+
+/* an address that is too long slides along (projectUrls.js) */
+.proj-url-vp {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.proj-url-text {
+    display: inline-block;
+    will-change: transform;
+
+    &.marquee {
+        animation: proj-marquee var(--dur, 7s) ease-in-out infinite alternate;
+    }
+}
+
+@keyframes proj-marquee {
+    0%,
+    8% {
+        transform: translateX(0);
+    }
+
+    92%,
+    100% {
+        transform: translateX(var(--shift, 0));
+    }
 }
 
 /* MORE POSTS (templates/page.html): a card for the newer and the older post */
@@ -915,40 +1027,49 @@ blockquote {
     }
 }
 
-/* CURSOR: one circle that inverts what is under it */
+/* CURSOR: a small dot, the thin edge keeps it visible on light boxes */
 .cursor {
     position: fixed;
-    inset: -1.625rem auto auto -1.625rem;
+    inset: -4px auto auto -4px;
     z-index: 2147483647;
     display: none;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 8px;
+    height: 8px;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: none;
-    -webkit-backdrop-filter: invert(1);
-    backdrop-filter: invert(1);
+    background: var(--foreground);
+    box-shadow: 0 0 0 1px var(--background);
     pointer-events: none;
-    will-change: transform;
-    transition: opacity 180ms ease;
+    will-change: translate;
+    transition:
+        scale 160ms var(--ease-out),
+        opacity 160ms ease;
+}
+
+.cursor.is-on-link {
+    scale: 1.6;
+}
+
+.cursor.is-on-fill {
+    background: var(--background);
+    box-shadow: 0 0 0 1px var(--foreground);
+}
+
+.cursor.is-away,
+.cursor.is-on-field {
+    opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .cursor-visible .cursor {
-        display: grid;
+    .has-cursor .cursor {
+        display: block;
     }
 
-    .cursor-visible,
-    .cursor-visible *:not(input, textarea) {
+    .has-cursor,
+    .has-cursor *:not(input, textarea) {
         cursor: none !important;
-    }
-
-    .cursor-away .cursor,
-    .cursor-on-field .cursor {
-        opacity: 0;
     }
 }
 
