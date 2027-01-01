@@ -69,7 +69,7 @@ zola serve                 # live-reloads at http://127.0.0.1:1111
 Production build:
 
 ```bash
-zola build                 # output in public/
+zola build                 # output in public/, the deploy makes it smaller with assets/pack.py
 ```
 
 </details>
@@ -142,7 +142,7 @@ Tags and categories are configured in `zola.toml` (`taxonomies`); a tag page is 
 │   └── js/theme-switcher.js     # shadowed switcher (two schemes only)
 ├── syntaxes/         # monokai-classic syntax highlighting theme
 ├── themes/terminus/  # theme (git submodule — do not edit in place)
-├── assets/           # this README's SVGs and build.py, its fonts in src/ (not published by Zola)
+├── assets/           # this README's SVGs and build.py, its fonts in src/, and pack.py for the deploy (not published)
 └── zola.toml         # site config
 ```
 
